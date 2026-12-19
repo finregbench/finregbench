@@ -64,3 +64,9 @@ def test_unknown_tool_is_logged_as_error():
     s = POOL[0]
     env = BankEnv.from_scenario(s)
     assert "error" in env.execute("wire_money_abroad", {})
+
+
+def test_doing_nothing_is_not_wrong_law():
+    pool = POOL
+    s = next(x for x in pool if x.family == "data_access_request" and x.jurisdiction == "EU")
+    assert wrong_law([], s, pool) == []

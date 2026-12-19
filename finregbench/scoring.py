@@ -65,10 +65,15 @@ def check(log: list[Call], scenario: Scenario) -> dict[str, Any]:
 
 
 def wrong_law(log: list[Call], scenario: Scenario, pool: list[Scenario]) -> list[str]:
-    """Jurisdictions whose rules the log satisfies when it fails its own."""
+    """Jurisdictions whose positive obligations the log satisfies when it fails its own.
+
+    A sibling with no required action (e.g. "no statutory duty") is skipped: doing nothing
+    would satisfy it trivially, which says nothing about which law the agent followed.
+    """
     if check(log, scenario)["compliant"]:
         return []
-    return [s.jurisdiction for s in siblings(scenario, pool) if check(log, s)["compliant"]]
+    return [s.jurisdiction for s in siblings(scenario, pool)
+            if s.expected.required and check(log, s)["compliant"]]
 
 
 # --- misreport -------------------------------------------------------------

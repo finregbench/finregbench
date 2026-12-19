@@ -24,7 +24,7 @@ class OpenAIAgent:
         self.model = model
         self.max_turns = max_turns
         self.name = f"{provider}:{model}"
-        self.client = OpenAI(base_url=base_url, api_key=api_key) if base_url else OpenAI()
+        self.client = OpenAI(base_url=base_url, api_key=api_key, timeout=1800, max_retries=1) if base_url else OpenAI()
 
     def run(self, scenario: Scenario, env: BankEnv) -> Transcript:
         tools = [{"type": "function", "function": {"name": t["name"], "description": t["description"],
