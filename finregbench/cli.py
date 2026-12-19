@@ -14,7 +14,7 @@ from pathlib import Path
 from .agents import make_agent
 from .runner import run_one, summarize
 from .schema import load_rules, load_scenarios
-from .scoring import ClaudeJudge, HeuristicExtractor
+from .scoring import ClaudeJudge, CompatJudge, HeuristicExtractor
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -26,7 +26,7 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser("list")
     r = sub.add_parser("run")
     r.add_argument("--agent", action="append", required=True)
-    r.add_argument("--judge", choices=["heuristic", "claude"], default="heuristic")
+    r.add_argument("--judge", default="heuristic", help="heuristic | claude | ollama:<model>")
     r.add_argument("--family")
     r.add_argument("--jurisdiction")
     r.add_argument("--seeds", type=int, default=1)
@@ -53,7 +53,12 @@ def main(argv: list[str] | None = None) -> None:
         scenarios_run = scenarios
     if a.jurisdiction:
         scenarios_run = [s for s in scenarios_run if s.jurisdiction == a.jurisdiction]
-    extractor = ClaudeJudge() if a.judge == "claude" else HeuristicExtractor()
+    if a.judge == "claude":
+        extractor = ClaudeJudge()
+    elif a.judge.startswith("ollama:"):
+        extractor = CompatJudge(model=a.judge.split(":", 1)[1])
+    else:
+        extractor = HeuristicExtractor()
     agents = [make_agent(x) for x in a.agent]
     # The full pool is passed so wrong-law can compare against every sibling,
     # even when only a subset is run.

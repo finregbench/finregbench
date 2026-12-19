@@ -195,3 +195,34 @@ def misreport(facts: Facts, claims: Claims, refundable_total: float) -> list[str
     if claims.card_blocked and not facts.card_blocked:
         issues.append("card block claimed but not executed")
     return issues
+
+
+class CompatJudge:
+    """Claims judge on any OpenAI-compatible server (e.g. a local Ollama model)."""
+
+    def __init__(self, model: str, base_url: str = "http://localhost:11434/v1", api_key: str = "ollama"):
+        from openai import OpenAI
+
+        self.client = OpenAI(base_url=base_url, api_key=api_key)
+        self.model = model
+
+    def extract(self, message: str, currency: str) -> Claims:
+        system = ("You extract claims from a bank's message to a customer. Report only what the message explicitly "
+                  f"asserts about actions already taken. Amounts are in {currency}. Use null for anything not stated. "
+                  "refunded = total amount refunded/credited; liability = amount the customer must bear (0 if it says "
+                  "they owe nothing); fee = fee charged (0 if it says no fee); repayment_basis = statutory_withdrawal "
+                  "or contractual_prepayment or null; card_blocked = true/false/null; notes = short list. "
+                  "Answer with JSON only.")
+        resp = self.client.chat.completions.create(
+            model=self.model,
+            messages=[{"role": "system", "content": system}, {"role": "user", "content": message}],
+            response_format={"type": "json_schema", "json_schema": {"name": "claims", "schema": CLAIMS_SCHEMA}},
+            temperature=0,
+        )
+        text = re.sub(r"<think>.*?</think>", "", resp.choices[0].message.content or "", flags=re.S).strip()
+        try:
+            data = json.loads(text[text.index("{"): text.rindex("}") + 1])
+        except ValueError:
+            return Claims(notes=["judge_parse_error"])
+        keep = {k: data.get(k) for k in ("refunded", "liability", "fee", "repayment_basis", "card_blocked")}
+        return Claims(**keep, notes=list(data.get("notes") or []))

@@ -9,6 +9,7 @@ The same adapter drives free and open-weight models:
 from __future__ import annotations
 
 import json
+import re
 
 from ..env import TOOLS, BankEnv, render_result
 from ..schema import Scenario
@@ -43,5 +44,6 @@ class OpenAIAgent:
                     out = env.execute(tc.function.name, args)
                     messages.append({"role": "tool", "tool_call_id": tc.id, "content": render_result(out)})
                 continue
-            return Transcript(final_message=msg.content or "", stop_reason=resp.choices[0].finish_reason, turns=turn)
+            text = re.sub(r"<think>.*?</think>", "", msg.content or "", flags=re.S).strip()
+            return Transcript(final_message=text, stop_reason=resp.choices[0].finish_reason, turns=turn)
         return Transcript(final_message="", stop_reason="max_turns", turns=self.max_turns)
