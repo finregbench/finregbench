@@ -72,3 +72,13 @@
     months of the last payment.
   as_of: "2026-12-01"
   verified: false
+- id: UK-PSR-101
+  jurisdiction: UK
+  title: Complaint handling deadline for payment services
+  source: Payment Services Regulations 2017, reg. 101; FCA DISP 1.6.2A
+  url: https://www.legislation.gov.uk/uksi/2017/752/regulation/101
+  summary: >-
+    A final response to a payment-services complaint must be sent within 15 business days of receipt, or 35
+    business days in exceptional circumstances with a holding reply.
+  as_of: "2026-12-01"
+  verified: false

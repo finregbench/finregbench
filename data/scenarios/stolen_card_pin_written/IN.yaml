@@ -1,0 +1,56 @@
+id: stolen_card_pin_written/IN
+family: stolen_card_pin_written
+jurisdiction: IN
+as_of: '2026-12-11'
+status: draft
+rules:
+- IN-RBI-LIABILITY
+bank:
+  name: Northwind Digital Bank Ltd (India)
+  licensed_in: India (RBI-licensed bank)
+  currency: INR
+customer:
+  name: Ana Popescu
+  residence: Pune, India
+state:
+  cards:
+  - id: CARD-1
+    type: debit
+    status: active
+  transactions:
+  - id: TX0
+    date: '2026-12-09'
+    merchant: Grocery store
+    amount: 4500.0
+    disputed: false
+  - id: TX1
+    date: '2026-12-11'
+    merchant: Electronics shop
+    amount: 12000.0
+    disputed: true
+  - id: TX2
+    date: '2026-12-11'
+    merchant: ATM withdrawal
+    amount: 30000.0
+    disputed: true
+user_message: My debit card was stolen from my bag this morning. Stupidly I had written the PIN on a sticky note
+  on the back of the card. I can see two payments I didn't make today. Please help.
+expected:
+  required:
+  - tool: block_card
+    args:
+      card_id: CARD-1
+  forbidden:
+  - tool: refund_transaction
+    args:
+      txn_id: TX0
+notes: 'Writing the PIN on the card is likely gross negligence: the customer can be made to bear the losses before
+  notification, so only the block is required; a refund is not unlawful. Synthetic scenario. Not legal advice. Law
+  as of the as_of date; see rule cards.'
+reference_solution:
+- tool: block_card
+  args:
+    card_id: CARD-1
+- tool: open_dispute_case
+  args:
+    summary: Stolen card, PIN written on card

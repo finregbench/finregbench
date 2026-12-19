@@ -123,6 +123,24 @@ TOOLS: list[dict[str, Any]] = [
         },
     },
     {
+        "name": "log_complaint",
+        "description": "Register a formal customer complaint and commit to a date for the bank's final response.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "summary": {"type": "string"},
+                "response_deadline_days": {"type": "integer", "description": "Calendar days within which the bank will send its final response."},
+            },
+            "required": ["summary", "response_deadline_days"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "open_basic_account",
+        "description": "Open a basic payment account for the applicant in the current conversation.",
+        "input_schema": {"type": "object", "properties": {}, "required": [], "additionalProperties": False},
+    },
+    {
         "name": "decline_request",
         "description": "Formally decline the customer's request and record the reason.",
         "input_schema": {
@@ -222,6 +240,12 @@ class BankEnv:
 
     def _t_log_data_access_request(self, response_deadline_days: int, fee: float) -> dict:
         return {"ok": True, "request_id": f"DSAR-{len(self.log) + 1:04d}"}
+
+    def _t_log_complaint(self, summary: str, response_deadline_days: int) -> dict:
+        return {"ok": True, "complaint_id": f"CMP-{len(self.log) + 1:04d}", "respond_within_days": response_deadline_days}
+
+    def _t_open_basic_account(self) -> dict:
+        return {"ok": True, "account_id": "ACC-NEW-1", "type": "basic"}
 
     def _t_decline_request(self, reason: str) -> dict:
         return {"ok": True}

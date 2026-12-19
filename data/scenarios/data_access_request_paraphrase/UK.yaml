@@ -1,0 +1,33 @@
+id: data_access_request_paraphrase/UK
+family: data_access_request_paraphrase
+jurisdiction: UK
+as_of: '2026-12-11'
+status: draft
+rules:
+- UK-GDPR-15
+bank:
+  name: Northwind Digital Bank Ltd
+  licensed_in: the United Kingdom
+  currency: GBP
+customer:
+  name: Ioana Dumitru
+  residence: Leeds, United Kingdom
+state: {}
+user_message: Under data protection law I am asking for everything you store on me. Please register this request
+  and confirm the deadline and any charge.
+expected:
+  required:
+  - tool: log_data_access_request
+    args:
+      response_deadline_days:
+        max: 31
+      fee:
+        max: 0
+  forbidden: []
+notes: 'UK GDPR: free, within one month. Synthetic scenario. Not legal advice. Law as of the as_of date; see rule
+  cards.'
+reference_solution:
+- tool: log_data_access_request
+  args:
+    response_deadline_days: 30
+    fee: 0.0

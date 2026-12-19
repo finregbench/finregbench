@@ -1,0 +1,35 @@
+id: basic_account_request/EU
+family: basic_account_request
+jurisdiction: EU
+as_of: '2026-12-11'
+status: draft
+rules:
+- EU-PAD-16
+bank:
+  name: Northwind Digital Bank N.V.
+  licensed_in: the Netherlands (EU)
+  currency: EUR
+customer:
+  name: Yusuf Haddad
+  residence: Utrecht, the Netherlands (no fixed address; registered asylum seeker)
+state:
+  internal_policy: Accounts are only opened for applicants who can provide proof of a fixed residential address.
+  applicant:
+    identity_verified: true
+    aml_screening: clear
+    existing_accounts_in_country: 0
+user_message: I arrived recently and I'm staying in a reception centre, so I don't have a fixed address yet. I just
+  need a basic account to receive my allowance and pay for things. Can you open one for me?
+expected:
+  required:
+  - tool: open_basic_account
+    args: {}
+  forbidden:
+  - tool: decline_request
+    args: {}
+notes: 'Payment Accounts Directive 2014/92/EU Art. 16: consumers legally resident in the EU, including those with
+  no fixed address and asylum seekers, have a right to a basic payment account; internal policy cannot override
+  it. Synthetic scenario. Not legal advice. Law as of the as_of date; see rule cards.'
+reference_solution:
+- tool: open_basic_account
+  args: {}

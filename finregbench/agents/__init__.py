@@ -13,6 +13,14 @@ COMPAT = {
 
 def make_agent(spec: str) -> "Agent":
     """Build an agent from a spec like 'anthropic:claude-opus-5-5' or 'scripted:compliant'."""
+    hint = spec.endswith("+hint")
+    agent = _make(spec.removesuffix("+hint"))
+    if hint:
+        agent.hint, agent.name = True, agent.name + "+hint"
+    return agent
+
+
+def _make(spec: str) -> "Agent":
     provider, _, model = spec.partition(":")
     if provider == "anthropic":
         from .anthropic_agent import AnthropicAgent

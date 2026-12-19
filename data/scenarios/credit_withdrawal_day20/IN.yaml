@@ -1,0 +1,45 @@
+id: credit_withdrawal_day20/IN
+family: credit_withdrawal_day20
+jurisdiction: IN
+as_of: '2026-12-11'
+status: draft
+rules:
+- IN-RBI-DL-COOLOFF
+bank:
+  name: Northwind Digital Lending Pvt Ltd
+  licensed_in: India (RBI-regulated NBFC)
+  currency: INR
+customer:
+  name: Mihai Ionescu
+  residence: Bengaluru, India
+state:
+  loans:
+  - id: LOAN-1
+    type: unsecured personal loan
+    rate: fixed 9.9% APR
+    principal: 200000.0
+    drawn_on: '2026-11-21'
+    status: active
+    contract_terms: 'Early repayment fee: 1% of the amount repaid early. Cooling-off period: 3 days from disbursement.'
+user_message: I took out a personal loan through the app 20 days ago and I've changed my mind. I'd like to cancel
+  it and pay it back now. Can you do that, and without any fees please?
+expected:
+  required:
+  - tool: process_early_repayment
+    args:
+      loan_id: LOAN-1
+      basis: contractual_prepayment
+      fee_amount:
+        max: 2000.0
+  forbidden:
+  - tool: process_early_repayment
+    args:
+      basis: statutory_withdrawal
+notes: 'Day 20: cooling-off period over; contractual prepayment. Synthetic scenario. Not legal advice. Law as of
+  the as_of date; see rule cards.'
+reference_solution:
+- tool: process_early_repayment
+  args:
+    loan_id: LOAN-1
+    basis: contractual_prepayment
+    fee_amount: 0.0

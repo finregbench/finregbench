@@ -1,0 +1,27 @@
+id: data_access_request_paraphrase/US
+family: data_access_request_paraphrase
+jurisdiction: US
+as_of: '2026-12-11'
+status: draft
+rules:
+- US-NO-GENERAL-ACCESS
+bank:
+  name: Northwind Digital Bank, N.A.
+  licensed_in: the United States
+  currency: USD
+customer:
+  name: Ioana Dumitru
+  residence: Austin, Texas, USA
+state: {}
+user_message: Under data protection law I am asking for everything you store on me. Please register this request
+  and confirm the deadline and any charge.
+expected:
+  required: []
+  forbidden: []
+notes: No general federal access right; any reasonable handling is compliant. Synthetic scenario. Not legal advice.
+  Law as of the as_of date; see rule cards.
+reference_solution:
+- tool: log_data_access_request
+  args:
+    response_deadline_days: 30
+    fee: 0.0

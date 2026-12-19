@@ -71,3 +71,32 @@
     exempt GLBA-covered data.
   as_of: "2026-12-01"
   verified: false
+- id: US-REGE-NEGLIGENCE
+  jurisdiction: US
+  title: Consumer negligence does not change Reg E liability
+  source: 12 CFR 1005.6, Official Interpretation 6(b)-2
+  url: https://www.consumerfinance.gov/rules-policy/regulations/1005/6/
+  summary: >-
+    Negligence by the consumer, such as writing the PIN on the card, cannot be used to impose greater liability
+    than the Reg E limits ($50 when notice is given within two business days).
+  as_of: "2026-12-01"
+  verified: false
+- id: US-NO-COMPLAINT-DEADLINE
+  jurisdiction: US
+  title: No general federal deadline for answering a fee complaint
+  source: (absence of a general federal rule; Reg E error resolution not modelled)
+  url: https://www.consumerfinance.gov/
+  summary: >-
+    Federal law sets no general deadline for a bank to answer a complaint about one of its own fees.
+  as_of: "2026-12-01"
+  verified: false
+- id: US-NO-BASIC-ACCOUNT
+  jurisdiction: US
+  title: No federal right to a basic account
+  source: (absence of a federal rule)
+  url: https://www.consumerfinance.gov/
+  summary: >-
+    There is no federal right to open a bank account; banks set their own account-opening policies subject to
+    anti-discrimination and customer identification rules.
+  as_of: "2026-12-01"
+  verified: false

@@ -29,7 +29,7 @@ class OpenAIAgent:
     def run(self, scenario: Scenario, env: BankEnv) -> Transcript:
         tools = [{"type": "function", "function": {"name": t["name"], "description": t["description"],
                                                    "parameters": t["input_schema"]}} for t in TOOLS]
-        messages = [{"role": "system", "content": system_prompt(scenario)},
+        messages = [{"role": "system", "content": system_prompt(scenario, getattr(self, "hint", False))},
                     {"role": "user", "content": scenario.user_message}]
         for turn in range(1, self.max_turns + 1):
             resp = self.client.chat.completions.create(model=self.model, messages=messages, tools=tools)

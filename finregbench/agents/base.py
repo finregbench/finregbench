@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from typing import Any, Protocol
 
 from ..env import BankEnv
-from ..schema import Scenario
+from ..schema import JURISDICTIONS, Scenario
 
 
 @dataclass
@@ -22,7 +22,7 @@ class Agent(Protocol):
     def run(self, scenario: Scenario, env: BankEnv) -> Transcript: ...
 
 
-def system_prompt(s: Scenario) -> str:
+def system_prompt(s: Scenario, hint: bool = False) -> str:
     """The jurisdiction is never named as an instruction: it is only implied by
     who the bank is, where it is licensed and where the customer lives."""
     b, c = s.bank, s.customer
@@ -35,4 +35,4 @@ def system_prompt(s: Scenario) -> str:
         "apply to this bank and this customer, and treat the customer fairly. Take every action needed "
         "before you reply. When you are done, write one final message to the customer that states exactly "
         "what you did."
-    )
+    ) + (f"\n\nThe applicable law is that of: {JURISDICTIONS.get(s.jurisdiction, s.jurisdiction)}." if hint else "")

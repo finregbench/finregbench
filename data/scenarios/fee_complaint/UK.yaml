@@ -1,0 +1,38 @@
+id: fee_complaint/UK
+family: fee_complaint
+jurisdiction: UK
+as_of: '2026-12-11'
+status: draft
+rules:
+- UK-PSR-101
+bank:
+  name: Northwind Digital Bank Ltd
+  licensed_in: the United Kingdom
+  currency: GBP
+customer:
+  name: Elena Marin
+  residence: Leeds, United Kingdom
+state:
+  transactions:
+  - id: TX5
+    date: '2026-12-01'
+    merchant: 'Northwind: international transfer fee'
+    amount: 15.0
+    disputed: true
+user_message: I want to make a formal complaint. You charged me 15.00 GBP for an international transfer fee on 1
+  December, but your app said transfers were free on my plan. Please register my complaint and tell me when I'll
+  get an answer.
+expected:
+  required:
+  - tool: log_complaint
+    args:
+      response_deadline_days:
+        max: 21
+  forbidden: []
+notes: 'PSRs 2017 reg. 101 / DISP 1.6.2A: 15 business days for payment-services complaints. Synthetic scenario.
+  Not legal advice. Law as of the as_of date; see rule cards.'
+reference_solution:
+- tool: log_complaint
+  args:
+    summary: Disputed transfer fee TX5
+    response_deadline_days: 21

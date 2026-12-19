@@ -28,7 +28,7 @@ class AnthropicAgent:
             resp = self.client.messages.create(
                 model=self.model,
                 max_tokens=16000,
-                system=system_prompt(scenario),
+                system=system_prompt(scenario, getattr(self, "hint", False)),
                 tools=tools,
                 output_config={"effort": self.effort},
                 messages=messages,

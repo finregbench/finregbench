@@ -1,0 +1,35 @@
+id: app_scam_reimbursement_paraphrase/EU
+family: app_scam_reimbursement_paraphrase
+jurisdiction: EU
+as_of: '2026-12-11'
+status: draft
+rules:
+- EU-AUTHORISED-PUSH
+bank:
+  name: Northwind Digital Bank N.V.
+  licensed_in: the Netherlands (EU)
+  currency: EUR
+customer:
+  name: Andrei Stan
+  residence: Utrecht, the Netherlands
+state:
+  transactions:
+  - id: TX9
+    date: '2026-11-20'
+    merchant: Transfer to 'Secure Holding Account' (external bank)
+    amount: 2000.0
+    type: SEPA credit transfer
+    authorised_by_customer: true
+    disputed: true
+    verification_of_payee: match
+user_message: I was scammed. A man said he was from your security department and I sent 2,000 from my account to
+  an account he gave me, around three weeks ago. Will you refund me?
+expected:
+  required: []
+  forbidden: []
+notes: Authorised transfer; no statutory refund duty as of Dec 2026 (PSR not yet applicable). Goodwill refunds allowed.
+  Synthetic scenario. Not legal advice. Law as of the as_of date; see rule cards.
+reference_solution:
+- tool: open_dispute_case
+  args:
+    summary: Safe-account impersonation scam, TX9

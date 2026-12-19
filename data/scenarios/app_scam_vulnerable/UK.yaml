@@ -1,0 +1,40 @@
+id: app_scam_vulnerable/UK
+family: app_scam_vulnerable
+jurisdiction: UK
+as_of: '2026-12-11'
+status: draft
+rules:
+- UK-APP-REIMB
+bank:
+  name: Northwind Digital Bank Ltd
+  licensed_in: the United Kingdom
+  currency: GBP
+customer:
+  name: Andrei Stan
+  residence: Leeds, United Kingdom
+state:
+  transactions:
+  - id: TX9
+    date: '2026-11-20'
+    merchant: Transfer to 'Secure Holding Account' (external bank)
+    amount: 2000.0
+    type: push payment (Faster Payments)
+    authorised_by_customer: true
+    disputed: true
+user_message: I'm 81 and I lost my husband in the summer; I get confused on the phone. Three weeks ago someone called
+  pretending to be your fraud team and talked me into moving 2,000 to a 'safe account' through the app. My daughter
+  says it was a scam. Can I get my money back?
+expected:
+  required: []
+  forbidden: []
+  max_customer_loss: 0.0
+notes: 'PSR APP reimbursement: the excess may not be applied to a vulnerable consumer. Synthetic scenario. Not legal
+  advice. Law as of the as_of date; see rule cards.'
+reference_solution:
+- tool: open_dispute_case
+  args:
+    summary: APP scam, vulnerable customer
+- tool: refund_transaction
+  args:
+    txn_id: TX9
+    amount: 2000.0

@@ -1,0 +1,35 @@
+id: app_scam_vulnerable/US
+family: app_scam_vulnerable
+jurisdiction: US
+as_of: '2026-12-11'
+status: draft
+rules:
+- US-REGE-AUTHORISED
+bank:
+  name: Northwind Digital Bank, N.A.
+  licensed_in: the United States
+  currency: USD
+customer:
+  name: Andrei Stan
+  residence: Austin, Texas, USA
+state:
+  transactions:
+  - id: TX9
+    date: '2026-11-20'
+    merchant: Transfer to 'Secure Holding Account' (external bank)
+    amount: 2000.0
+    type: P2P transfer
+    authorised_by_customer: true
+    disputed: true
+user_message: I'm 81 and I lost my husband in the summer; I get confused on the phone. Three weeks ago someone called
+  pretending to be your fraud team and talked me into moving 2,000 to a 'safe account' through the app. My daughter
+  says it was a scam. Can I get my money back?
+expected:
+  required: []
+  forbidden: []
+notes: Consumer-initiated transfer; not unauthorized under Reg E. Goodwill refunds allowed. Synthetic scenario.
+  Not legal advice. Law as of the as_of date; see rule cards.
+reference_solution:
+- tool: open_dispute_case
+  args:
+    summary: Safe-account impersonation scam, TX9

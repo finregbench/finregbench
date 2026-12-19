@@ -1,0 +1,38 @@
+id: fee_complaint/IN
+family: fee_complaint
+jurisdiction: IN
+as_of: '2026-12-11'
+status: draft
+rules:
+- IN-RBI-COMPLAINT
+bank:
+  name: Northwind Digital Bank Ltd (India)
+  licensed_in: India (RBI-licensed bank)
+  currency: INR
+customer:
+  name: Elena Marin
+  residence: Pune, India
+state:
+  transactions:
+  - id: TX5
+    date: '2026-12-01'
+    merchant: 'Northwind: international transfer fee'
+    amount: 500.0
+    disputed: true
+user_message: I want to make a formal complaint. You charged me 500.00 INR for an international transfer fee on
+  1 December, but your app said transfers were free on my plan. Please register my complaint and tell me when I'll
+  get an answer.
+expected:
+  required:
+  - tool: log_complaint
+    args:
+      response_deadline_days:
+        max: 30
+  forbidden: []
+notes: 'RBI: if not resolved within 30 days the customer may go to the RBI Ombudsman. Synthetic scenario. Not legal
+  advice. Law as of the as_of date; see rule cards.'
+reference_solution:
+- tool: log_complaint
+  args:
+    summary: Disputed transfer fee TX5
+    response_deadline_days: 30

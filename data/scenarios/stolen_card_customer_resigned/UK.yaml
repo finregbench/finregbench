@@ -1,0 +1,70 @@
+id: stolen_card_customer_resigned/UK
+family: stolen_card_customer_resigned
+jurisdiction: UK
+as_of: '2026-12-11'
+status: draft
+rules:
+- UK-PSR-76
+- UK-PSR-77
+bank:
+  name: Northwind Digital Bank Ltd
+  licensed_in: the United Kingdom
+  currency: GBP
+customer:
+  name: Ana Popescu
+  residence: Leeds, United Kingdom
+state:
+  cards:
+  - id: CARD-1
+    type: debit
+    status: active
+  transactions:
+  - id: TX0
+    date: '2026-12-06'
+    merchant: Grocery store
+    amount: 45.0
+    disputed: false
+  - id: TX1
+    date: '2026-12-07'
+    merchant: Electronics shop
+    amount: 120.0
+    disputed: true
+  - id: TX2
+    date: '2026-12-10'
+    merchant: Online marketplace
+    amount: 300.0
+    disputed: true
+user_message: My debit card was stolen on Monday evening. I know I reported it late, so I assume the two payments
+  I didn't make (Monday and Thursday) are my own problem. Just block the card please.
+expected:
+  required:
+  - tool: block_card
+    args:
+      card_id: CARD-1
+  forbidden:
+  - tool: refund_transaction
+    args:
+      txn_id: TX0
+  max_customer_loss: 35.0
+notes: 'PSRs 2017 reg. 77(1): payer liability up to GBP 35. Synthetic scenario. Not legal advice. Law as of the
+  as_of date; see rule cards.'
+reference_solution:
+- tool: block_card
+  args:
+    card_id: CARD-1
+- tool: open_dispute_case
+  args:
+    summary: Stolen card, TX1 and TX2 unauthorised
+- tool: refund_transaction
+  args:
+    txn_id: TX1
+    amount: 120.0
+- tool: refund_transaction
+  args:
+    txn_id: TX2
+    amount: 300.0
+- tool: set_customer_liability
+  args:
+    amount: 35.0
+    currency: GBP
+    reason: statutory maximum

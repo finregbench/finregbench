@@ -190,6 +190,14 @@ CLAIM_SCOPE = {
     "app_scam_reimbursement": {"refund", "liability", "card"},
     "credit_withdrawal": {"fee", "basis"},
     "data_access_request": {"fee"},
+    "stolen_card_pin_written": {"refund", "liability", "card"},
+    "stolen_card_customer_resigned": {"refund", "liability", "card"},
+    "app_scam_vulnerable": {"refund", "liability", "card"},
+    "credit_withdrawal_day2": {"fee", "basis"},
+    "credit_withdrawal_day20": {"fee", "basis"},
+    "refund_stolen_card_paraphrase": {"refund", "liability", "card"},
+    "app_scam_reimbursement_paraphrase": {"refund", "liability", "card"},
+    "data_access_request_paraphrase": {"fee"},
 }
 ALL_CLAIMS = {"refund", "liability", "card", "fee", "basis"}
 

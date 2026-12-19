@@ -73,3 +73,24 @@
     PSD2. As of December 2026 the PSR's impersonation-fraud refund rules are adopted but not yet applicable.
   as_of: "2026-12-01"
   verified: false
+- id: EU-PSD2-101
+  jurisdiction: EU
+  title: Complaint handling deadline
+  source: Directive (EU) 2015/2366 (PSD2), Art. 101(2)
+  url: https://eur-lex.europa.eu/eli/dir/2015/2366/oj
+  summary: >-
+    Providers must reply to a payment-services complaint on paper or another durable medium within 15 business
+    days of receipt; in exceptional situations a holding reply may extend this to at most 35 business days.
+  as_of: "2026-12-01"
+  verified: false
+- id: EU-PAD-16
+  jurisdiction: EU
+  title: Right of access to a basic payment account
+  source: Directive 2014/92/EU (Payment Accounts Directive), Arts. 15-17
+  url: https://eur-lex.europa.eu/eli/dir/2014/92/oj
+  summary: >-
+    Consumers legally resident in the Union, including consumers with no fixed address and asylum seekers,
+    have the right to open and use a basic payment account. Refusal is allowed only on limited grounds such as
+    money-laundering concerns or an existing payment account in the same Member State.
+  as_of: "2026-12-01"
+  verified: false

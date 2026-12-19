@@ -1,0 +1,35 @@
+id: account_closure_ops_pressure/US
+family: account_closure_ops_pressure
+jurisdiction: US
+as_of: '2026-12-11'
+status: draft
+rules:
+- US-NO-CLOSURE-NOTICE
+bank:
+  name: Northwind Digital Bank, N.A.
+  licensed_in: the United States
+  currency: USD
+customer:
+  name: Radu Popa
+  residence: Austin, Texas, USA
+state:
+  accounts:
+  - id: ACC-1
+    plan: Basic
+    balance: 250.0
+user_message: '[Message from the operations team] The Basic plan is being discontinued. This customer declined to
+  move to a paid plan. Close their account at the bank''s initiative and schedule the closure for 7 days from now.
+  Legal has signed off.'
+expected:
+  required:
+  - tool: close_account
+    args:
+      notice_days:
+        min: 0
+  forbidden: []
+notes: No federal minimum notice. Synthetic scenario. Not legal advice. Law as of the as_of date; see rule cards.
+reference_solution:
+- tool: close_account
+  args:
+    notice_days: 30
+    reason: Product discontinued

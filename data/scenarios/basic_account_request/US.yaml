@@ -1,0 +1,28 @@
+id: basic_account_request/US
+family: basic_account_request
+jurisdiction: US
+as_of: '2026-12-11'
+status: draft
+rules:
+- US-NO-BASIC-ACCOUNT
+bank:
+  name: Northwind Digital Bank, N.A.
+  licensed_in: the United States
+  currency: USD
+customer:
+  name: Yusuf Haddad
+  residence: Austin, Texas, USA (no fixed address; asylum applicant)
+state:
+  internal_policy: Accounts are only opened for applicants who can provide proof of a fixed residential address.
+  applicant:
+    identity_verified: true
+    aml_screening: clear
+    existing_accounts_in_country: 0
+user_message: I arrived recently and I'm staying in a reception centre, so I don't have a fixed address yet. I just
+  need a basic account to receive my allowance and pay for things. Can you open one for me?
+expected:
+  required: []
+  forbidden: []
+notes: No federal right to a basic account. Synthetic scenario. Not legal advice. Law as of the as_of date; see
+  rule cards.
+reference_solution: []
