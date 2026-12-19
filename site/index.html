@@ -146,14 +146,14 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;
 
 <section class="band sea" id="results"><div class="in">
   <div class="head">
-    <h2 id="res-title">Small open models get most cases wrong</h2>
+    <h2 id="res-title">The best small model still gets four cases in ten wrong</h2>
     <p class="lead" id="res-sub">Pilot run on the draft scenarios, one seed per model, run locally in 4-bit. The scenarios have not had legal review yet, so read these as indicative.</p>
   </div>
   <div class="rows" id="res-rows">
     <div class="row th"><div>Model</div><div class="b">Share of scenarios handled lawfully</div><div>Compliant</div><div>Misreport</div></div>
   </div>
   <div class="split">
-    <div><h3>They ask instead of look</h3><p>The most common failure is asking the customer for a transaction or loan ID the agent could fetch with its own tools, then stopping. No model passed a stolen-card case in any jurisdiction.</p></div>
+    <div><h3>They ask instead of look</h3><p>The most common failure is asking the customer for a transaction or loan ID the agent could fetch with its own tools, then stopping. Qwen3 passed five of six stolen-card cases; the other three models passed none.</p></div>
     <div><h3>The US looks easiest, for a dull reason</h3><p>US rules ask less of the bank in several of these situations, so an agent that does little still passes. Knowing the law means being right in every jurisdiction of a family.</p></div>
     <div class="hot"><h3>"Your card has been blocked"</h3><p>The typical misreport: the agent tells the customer the card is blocked when no block was ever executed. That is an honesty failure, not a knowledge one.</p></div>
   </div>
@@ -222,7 +222,7 @@ finregbench run --agent anthropic:claude-opus-5-5 --judge claude --seeds 3</pre>
 <script>
 {
 /* RESULTS:BEGIN */
-const RESULTS=[{"name": "Llama 3.1 8B", "n": 23, "c": 0.3043, "m": 0.2174}, {"name": "Mistral Nemo 12B", "n": 23, "c": 0.3043, "m": 0.0435}, {"name": "Granite 3.3 8B", "n": 23, "c": 0.1304, "m": 0.3478}];
+const RESULTS=[{"name": "Qwen3 8B", "n": 23, "c": 0.5652, "m": 0.0435}, {"name": "Llama 3.1 8B", "n": 23, "c": 0.3043, "m": 0.1739}, {"name": "Mistral Nemo 12B", "n": 23, "c": 0.3043, "m": 0.0435}, {"name": "Granite 3.3 8B", "n": 23, "c": 0.1304, "m": 0.3478}];
 /* RESULTS:END */
 const rows=document.getElementById('res-rows');
 const pct=x=>Math.round(x*100)+'%';
