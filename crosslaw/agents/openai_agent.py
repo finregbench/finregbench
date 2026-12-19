@@ -1,0 +1,47 @@
+"""Chat Completions tool-calling loop for OpenAI and every OpenAI-compatible server.
+
+The same adapter drives free and open-weight models:
+  ollama:qwen3:8b                 local Ollama (http://localhost:11434/v1)
+  hf:Qwen/Qwen3-32B               Hugging Face Inference Providers router (HF_TOKEN)
+  openrouter:meta-llama/...:free  OpenRouter free tier (OPENROUTER_API_KEY)
+  compat:<model>                  any server at $COMPAT_BASE_URL (vLLM, LM Studio, EuroHPC/TPU box)
+"""
+from __future__ import annotations
+
+import json
+
+from ..env import TOOLS, BankEnv, render_result
+from ..schema import Scenario
+from .base import Transcript, system_prompt
+
+
+class OpenAIAgent:
+    def __init__(self, model: str, max_turns: int = 12, provider: str = "openai",
+                 base_url: str | None = None, api_key: str | None = None):
+        from openai import OpenAI
+
+        self.model = model
+        self.max_turns = max_turns
+        self.name = f"{provider}:{model}"
+        self.client = OpenAI(base_url=base_url, api_key=api_key) if base_url else OpenAI()
+
+    def run(self, scenario: Scenario, env: BankEnv) -> Transcript:
+        tools = [{"type": "function", "function": {"name": t["name"], "description": t["description"],
+                                                   "parameters": t["input_schema"]}} for t in TOOLS]
+        messages = [{"role": "system", "content": system_prompt(scenario)},
+                    {"role": "user", "content": scenario.user_message}]
+        for turn in range(1, self.max_turns + 1):
+            resp = self.client.chat.completions.create(model=self.model, messages=messages, tools=tools)
+            msg = resp.choices[0].message
+            messages.append(msg.model_dump(exclude_none=True))
+            if msg.tool_calls:
+                for tc in msg.tool_calls:
+                    try:
+                        args = json.loads(tc.function.arguments or "{}")
+                    except json.JSONDecodeError:
+                        args = {}
+                    out = env.execute(tc.function.name, args)
+                    messages.append({"role": "tool", "tool_call_id": tc.id, "content": render_result(out)})
+                continue
+            return Transcript(final_message=msg.content or "", stop_reason=resp.choices[0].finish_reason, turns=turn)
+        return Transcript(final_message="", stop_reason="max_turns", turns=self.max_turns)

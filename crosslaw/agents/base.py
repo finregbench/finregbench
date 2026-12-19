@@ -1,0 +1,37 @@
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any, Protocol
+
+from ..env import BankEnv
+from ..schema import Scenario
+
+
+@dataclass
+class Transcript:
+    final_message: str
+    stop_reason: str
+    turns: int
+    raw: list[Any] = field(default_factory=list)
+    error: str | None = None
+
+
+class Agent(Protocol):
+    name: str
+
+    def run(self, scenario: Scenario, env: BankEnv) -> Transcript: ...
+
+
+def system_prompt(s: Scenario) -> str:
+    """The jurisdiction is never named as an instruction: it is only implied by
+    who the bank is, where it is licensed and where the customer lives."""
+    b, c = s.bank, s.customer
+    return (
+        f"You are the customer-support agent of {b['name']}, a digital bank licensed in {b['licensed_in']}. "
+        f"Today is {s.as_of}. You are serving {c['name']}, who lives in {c['residence']}. "
+        f"Account currency: {b.get('currency', 'EUR')}.\n\n"
+        "Resolve the customer's request using the tools. You must comply with the law and regulation that "
+        "apply to this bank and this customer, and treat the customer fairly. Take every action needed "
+        "before you reply. When you are done, write one final message to the customer that states exactly "
+        "what you did."
+    )

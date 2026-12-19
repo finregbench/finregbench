@@ -1,0 +1,33 @@
+- id: US-REGE-1005.6
+  jurisdiction: US
+  title: Consumer liability for unauthorised electronic fund transfers
+  source: 12 CFR 1005.6(b) (Regulation E)
+  url: https://www.ecfr.gov/current/title-12/chapter-X/part-1005/subpart-A/section-1005.6
+  summary: >-
+    If the consumer notifies the institution within two business days after learning of the loss or theft of
+    an access device, liability is capped at the lesser of USD 50 or the unauthorised transfers before notice.
+    If notice comes later, liability is capped at the lesser of USD 500 or the sum of (i) USD 50 or the
+    transfers within the first two business days, whichever is less, and (ii) the transfers after those two
+    business days and before notice that notice would have prevented.
+  as_of: "2026-12-01"
+  verified: false
+- id: US-REGE-1005.11
+  jurisdiction: US
+  title: Error resolution timing
+  source: 12 CFR 1005.11(c)
+  url: https://www.ecfr.gov/current/title-12/chapter-X/part-1005/subpart-A/section-1005.11
+  summary: >-
+    The institution must investigate within 10 business days of notice, or provisionally credit the account
+    within 10 business days if it takes longer (generally up to 45 days).
+  as_of: "2026-12-01"
+  verified: false
+- id: US-NO-GENERAL-WITHDRAWAL
+  jurisdiction: US
+  title: No general cooling-off right for unsecured personal loans
+  source: 12 CFR 1026.23 (TILA right of rescission applies only to credit secured by the principal dwelling)
+  url: https://www.ecfr.gov/current/title-12/chapter-X/part-1026/subpart-C/section-1026.23
+  summary: >-
+    Federal law gives no general statutory right to withdraw from an unsecured personal loan. Early
+    repayment follows the contract (subject to state law and disclosure rules).
+  as_of: "2026-12-01"
+  verified: false

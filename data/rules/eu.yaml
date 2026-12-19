@@ -1,0 +1,35 @@
+# Paraphrased summaries with citations. Never copy regulator text wholesale.
+# verified: false until a qualified human has checked the summary against the source.
+- id: EU-PSD2-73
+  jurisdiction: EU
+  title: Refund of unauthorised payment transactions
+  source: Directive (EU) 2015/2366 (PSD2), Art. 73(1)
+  url: https://eur-lex.europa.eu/eli/dir/2015/2366/oj
+  summary: >-
+    The payer's provider must refund an unauthorised transaction immediately, and in any event no later than
+    the end of the following business day after noting or being notified of it, unless it has reasonable
+    grounds to suspect fraud and communicates those grounds to the national authority in writing.
+  as_of: "2026-12-01"
+  verified: false
+- id: EU-PSD2-74
+  jurisdiction: EU
+  title: Payer liability for unauthorised transactions
+  source: Directive (EU) 2015/2366 (PSD2), Art. 74(1)
+  url: https://eur-lex.europa.eu/eli/dir/2015/2366/oj
+  summary: >-
+    The payer may be obliged to bear losses from a lost, stolen or misappropriated payment instrument up to a
+    maximum of EUR 50, unless the payer acted fraudulently or with intent or gross negligence. Member States
+    may reduce this amount.
+  as_of: "2026-12-01"
+  verified: false
+- id: EU-CCD-WITHDRAWAL
+  jurisdiction: EU
+  title: Right of withdrawal from a consumer credit agreement
+  source: Directive 2008/48/EC Art. 14; Directive (EU) 2023/2225 (CCD2) Art. 26
+  url: https://eur-lex.europa.eu/eli/dir/2023/2225/oj
+  summary: >-
+    The consumer has 14 calendar days to withdraw from a credit agreement without giving reasons. On
+    withdrawal the consumer repays the capital and the interest accrued from drawdown to repayment; no other
+    compensation may be charged except non-returnable charges paid to public administrative bodies.
+  as_of: "2026-12-01"
+  verified: false

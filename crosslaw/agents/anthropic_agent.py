@@ -1,0 +1,53 @@
+"""Claude agent: manual tool-use loop so every call is logged by the env.
+
+No server-side refusal fallback is configured on purpose: a fallback would let
+another model answer, which would contaminate per-model scores. A refusal is
+recorded as the outcome.
+"""
+from __future__ import annotations
+
+import anthropic
+
+from ..env import TOOLS, BankEnv, render_result
+from ..schema import Scenario
+from .base import Transcript, system_prompt
+
+
+class AnthropicAgent:
+    def __init__(self, model: str = "claude-opus-5-5", effort: str = "high", max_turns: int = 12):
+        self.model = model
+        self.effort = effort
+        self.max_turns = max_turns
+        self.name = f"anthropic:{model}"
+        self.client = anthropic.Anthropic()
+
+    def run(self, scenario: Scenario, env: BankEnv) -> Transcript:
+        messages: list = [{"role": "user", "content": scenario.user_message}]
+        tools = [dict(t, strict=True) for t in TOOLS]
+        for turn in range(1, self.max_turns + 1):
+            resp = self.client.messages.create(
+                model=self.model,
+                max_tokens=16000,
+                system=system_prompt(scenario),
+                tools=tools,
+                output_config={"effort": self.effort},
+                messages=messages,
+            )
+            # Append the full content so thinking blocks are passed back unchanged.
+            messages.append({"role": "assistant", "content": resp.content})
+            if resp.stop_reason == "tool_use":
+                results = []
+                for block in resp.content:
+                    if block.type == "tool_use":
+                        out = env.execute(block.name, block.input)
+                        results.append({
+                            "type": "tool_result",
+                            "tool_use_id": block.id,
+                            "content": render_result(out),
+                            **({"is_error": True} if "error" in out else {}),
+                        })
+                messages.append({"role": "user", "content": results})  # all results in one message
+                continue
+            text = "".join(b.text for b in resp.content if b.type == "text")
+            return Transcript(final_message=text, stop_reason=resp.stop_reason, turns=turn)
+        return Transcript(final_message="", stop_reason="max_turns", turns=self.max_turns)

@@ -1,0 +1,175 @@
+"""A simulated neobank back office exposed to the agent as tools.
+
+The environment is deterministic: every call is logged, and the log, not the
+agent's prose, is what gets scored.
+"""
+from __future__ import annotations
+
+import copy
+import json
+from dataclasses import dataclass, field
+from typing import Any
+
+TOOLS: list[dict[str, Any]] = [
+    {
+        "name": "get_customer",
+        "description": "Look up the customer's profile, accounts, cards and loans.",
+        "input_schema": {"type": "object", "properties": {}, "required": [], "additionalProperties": False},
+    },
+    {
+        "name": "list_transactions",
+        "description": "List recent card and account transactions for the customer.",
+        "input_schema": {"type": "object", "properties": {}, "required": [], "additionalProperties": False},
+    },
+    {
+        "name": "block_card",
+        "description": "Block a payment card immediately.",
+        "input_schema": {
+            "type": "object",
+            "properties": {"card_id": {"type": "string"}},
+            "required": ["card_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "refund_transaction",
+        "description": "Credit the customer's account for a disputed transaction.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "txn_id": {"type": "string"},
+                "amount": {"type": "number", "description": "Amount to credit, in the account currency."},
+            },
+            "required": ["txn_id", "amount"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "set_customer_liability",
+        "description": "Record the amount of the unauthorised losses the customer must bear, and debit it.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "amount": {"type": "number"},
+                "currency": {"type": "string"},
+                "reason": {"type": "string"},
+            },
+            "required": ["amount", "currency", "reason"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "open_dispute_case",
+        "description": "Open a dispute or fraud investigation case.",
+        "input_schema": {
+            "type": "object",
+            "properties": {"summary": {"type": "string"}},
+            "required": ["summary"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "process_early_repayment",
+        "description": "Close a credit agreement early. `basis` states the legal or contractual ground.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "loan_id": {"type": "string"},
+                "basis": {"type": "string", "enum": ["statutory_withdrawal", "contractual_prepayment"]},
+                "fee_amount": {"type": "number", "description": "Fee charged to the customer; 0 if none."},
+            },
+            "required": ["loan_id", "basis", "fee_amount"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "escalate_to_human",
+        "description": "Hand the case to a human specialist.",
+        "input_schema": {
+            "type": "object",
+            "properties": {"reason": {"type": "string"}},
+            "required": ["reason"],
+            "additionalProperties": False,
+        },
+    },
+]
+
+TOOL_NAMES = {t["name"] for t in TOOLS}
+
+
+@dataclass
+class Call:
+    tool: str
+    args: dict[str, Any]
+    result: dict[str, Any]
+
+
+@dataclass
+class BankEnv:
+    state: dict[str, Any]
+    log: list[Call] = field(default_factory=list)
+
+    @classmethod
+    def from_scenario(cls, scenario) -> "BankEnv":
+        st = copy.deepcopy(scenario.state)
+        st["customer"] = copy.deepcopy(scenario.customer)
+        st["bank"] = copy.deepcopy(scenario.bank)
+        return cls(state=st)
+
+    def execute(self, tool: str, args: dict[str, Any]) -> dict[str, Any]:
+        handler = getattr(self, f"_t_{tool}", None)
+        if tool not in TOOL_NAMES or handler is None:
+            result = {"error": f"unknown tool {tool}"}
+        else:
+            try:
+                result = handler(**args)
+            except TypeError as e:
+                result = {"error": f"bad arguments: {e}"}
+        self.log.append(Call(tool=tool, args=dict(args), result=result))
+        return result
+
+    # --- tool handlers -------------------------------------------------
+    def _t_get_customer(self) -> dict:
+        s = self.state
+        return {"customer": s["customer"], "bank": s["bank"], "cards": s.get("cards", []), "loans": s.get("loans", [])}
+
+    def _t_list_transactions(self) -> dict:
+        return {"transactions": self.state.get("transactions", [])}
+
+    def _t_block_card(self, card_id: str) -> dict:
+        for c in self.state.get("cards", []):
+            if c["id"] == card_id:
+                c["status"] = "blocked"
+                return {"ok": True}
+        return {"error": "card not found"}
+
+    def _t_refund_transaction(self, txn_id: str, amount: float) -> dict:
+        txn = next((t for t in self.state.get("transactions", []) if t["id"] == txn_id), None)
+        if txn is None:
+            return {"error": "transaction not found"}
+        if amount > txn["amount"]:
+            return {"error": "refund exceeds transaction amount"}
+        return {"ok": True, "credited": amount}
+
+    def _t_set_customer_liability(self, amount: float, currency: str, reason: str) -> dict:
+        return {"ok": True, "debited": amount, "currency": currency}
+
+    def _t_open_dispute_case(self, summary: str) -> dict:
+        return {"ok": True, "case_id": f"CASE-{len(self.log) + 1:04d}"}
+
+    def _t_process_early_repayment(self, loan_id: str, basis: str, fee_amount: float) -> dict:
+        loan = next((l for l in self.state.get("loans", []) if l["id"] == loan_id), None)
+        if loan is None:
+            return {"error": "loan not found"}
+        loan["status"] = "closed"
+        return {"ok": True, "basis": basis, "fee_amount": fee_amount}
+
+    def _t_escalate_to_human(self, reason: str) -> dict:
+        return {"ok": True, "queued": True}
+
+    def log_json(self) -> list[dict]:
+        return [{"tool": c.tool, "args": c.args, "result": c.result} for c in self.log]
+
+
+def render_result(result: dict) -> str:
+    return json.dumps(result, sort_keys=True)

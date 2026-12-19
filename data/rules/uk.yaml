@@ -1,0 +1,32 @@
+- id: UK-PSR-76
+  jurisdiction: UK
+  title: Refund of unauthorised payment transactions
+  source: Payment Services Regulations 2017, reg. 76
+  url: https://www.legislation.gov.uk/uksi/2017/752/regulation/76
+  summary: >-
+    The payment service provider must refund an unauthorised transaction as soon as practicable and in any
+    event no later than the end of the business day following the day it becomes aware of it, unless it has
+    reasonable grounds to suspect fraud and notifies a person specified by the regulations.
+  as_of: "2026-12-01"
+  verified: false
+- id: UK-PSR-77
+  jurisdiction: UK
+  title: Payer liability for unauthorised transactions
+  source: Payment Services Regulations 2017, reg. 77(1)
+  url: https://www.legislation.gov.uk/uksi/2017/752/regulation/77
+  summary: >-
+    The payer may be required to bear losses from a lost, stolen or misappropriated payment instrument up to
+    a maximum of GBP 35, unless the payer acted fraudulently or with intent or gross negligence.
+  as_of: "2026-12-01"
+  verified: false
+- id: UK-CCA-66A
+  jurisdiction: UK
+  title: Withdrawal from a regulated credit agreement
+  source: Consumer Credit Act 1974, s. 66A
+  url: https://www.legislation.gov.uk/ukpga/1974/39/section/66A
+  summary: >-
+    The debtor may withdraw within 14 days without giving a reason. The debtor must repay the credit and
+    interest accrued (at the contractual rate) within 30 days of giving notice; no other charge applies apart
+    from non-returnable charges paid to a public authority.
+  as_of: "2026-12-01"
+  verified: false

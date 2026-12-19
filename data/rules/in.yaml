@@ -1,0 +1,11 @@
+- id: IN-RBI-DL-COOLOFF
+  jurisdiction: IN
+  title: Cooling-off (look-up) period in digital lending
+  source: RBI Guidelines on Digital Lending (2022), para 7; carried into RBI (Digital Lending) Directions, 2025
+  url: https://www.rbi.org.in/
+  summary: >-
+    Borrowers get an explicit option to exit a digital loan during a board-determined cooling-off period by
+    repaying principal and proportionate APR without penalty. The period is at least three days for loans with
+    a tenor of seven days or more. After it ends, contractual prepayment terms apply.
+  as_of: "2026-12-01"
+  verified: false
