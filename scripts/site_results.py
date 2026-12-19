@@ -16,9 +16,14 @@ for m in {r["agent"] for r in rows}:
                 "c": round(sum(r["compliant"] for r in rs) / len(rs), 4),
                 "m": round(sum(bool(r["misreport"]) for r in rs) / len(rs), 4)})
 out.sort(key=lambda x: -x["c"])
+# per situation x model: {jurisdiction: pass}
+order = [n["name"] for n in out]
+matrix = {}
+for r in rows:
+    matrix.setdefault(r["family"], {}).setdefault(names.get(r["agent"], r["agent"]), {})[r["jurisdiction"]] = bool(r["compliant"])
 p = root / "site" / "index.html"
 s = p.read_text()
 s = re.sub(r"/\* RESULTS:BEGIN \*/.*?/\* RESULTS:END \*/",
-           lambda _: "/* RESULTS:BEGIN */\nconst RESULTS=" + json.dumps(out) + ";\n/* RESULTS:END */", s, flags=re.S)
+           lambda _: "/* RESULTS:BEGIN */\nconst RESULTS=" + json.dumps(out) + ";\nconst MATRIX=" + json.dumps(matrix) + ";\n/* RESULTS:END */", s, flags=re.S)
 p.write_text(s)
 print(json.dumps(out, indent=1))
