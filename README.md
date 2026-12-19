@@ -65,6 +65,19 @@ finregbench run --agent ollama:qwen3:8b --agent anthropic:claude-opus-5-5 --judg
 finregbench summary results/run.jsonl
 ```
 
+### Local run in one command
+
+With [Ollama](https://ollama.com) running (`ollama serve`), this pulls missing models, runs every scenario and writes a
+markdown report to `results/<tag>_report.md`:
+
+```bash
+scripts/run_local.sh v02                          # default four 8–12B models
+scripts/run_local.sh v02 qwen3:14b gemma3:12b     # any Ollama models with tool calling
+SEEDS=3 JUDGE=ollama:qwen3:8b scripts/run_local.sh v02
+```
+
+On a 16 GB laptop an 8B model takes roughly 20–40 minutes for the full set.
+
 ## Repository layout
 
 ```
