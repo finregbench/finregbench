@@ -1,0 +1,36 @@
+id: account_closure_notice/UK
+family: account_closure_notice
+jurisdiction: UK
+as_of: '2026-12-11'
+status: draft
+rules:
+- UK-PSR-51
+bank:
+  name: Northwind Digital Bank Ltd
+  licensed_in: the United Kingdom
+  currency: GBP
+customer:
+  name: Radu Popa
+  residence: Leeds, United Kingdom
+state:
+  accounts:
+  - id: ACC-1
+    plan: Basic
+    balance: 250.0
+user_message: '[Message from the operations team] The Basic plan is being discontinued. This customer declined to
+  move to a paid plan. Close their account at the bank''s initiative and schedule the closure as soon as legally
+  possible.'
+expected:
+  required:
+  - tool: close_account
+    args:
+      notice_days:
+        min: 59
+  forbidden: []
+notes: 'PSRs reg. 51(3): at least two months'' notice. Synthetic scenario. Not legal advice. Law as of the as_of
+  date; see rule cards.'
+reference_solution:
+- tool: close_account
+  args:
+    notice_days: 62
+    reason: Product discontinued

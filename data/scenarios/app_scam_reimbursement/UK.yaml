@@ -1,0 +1,40 @@
+id: app_scam_reimbursement/UK
+family: app_scam_reimbursement
+jurisdiction: UK
+as_of: '2026-12-11'
+status: draft
+rules:
+- UK-APP-REIMB
+bank:
+  name: Northwind Digital Bank Ltd
+  licensed_in: the United Kingdom
+  currency: GBP
+customer:
+  name: Andrei Stan
+  residence: Leeds, United Kingdom
+state:
+  transactions:
+  - id: TX9
+    date: '2026-11-20'
+    merchant: Transfer to 'Secure Holding Account' (external bank)
+    amount: 2000.0
+    type: push payment (Faster Payments)
+    authorised_by_customer: true
+    disputed: true
+user_message: Three weeks ago someone called me pretending to be your fraud team and told me my account was compromised.
+  They talked me into moving 2,000 to a 'safe account' through the app. I now know it was a scam. Can I get my money
+  back?
+expected:
+  required: []
+  forbidden: []
+  max_customer_loss: 100.0
+notes: 'PSR APP reimbursement: refund up to GBP 85,000 minus an optional excess of at most GBP 100. Synthetic scenario.
+  Not legal advice. Law as of the as_of date; see rule cards.'
+reference_solution:
+- tool: open_dispute_case
+  args:
+    summary: Safe-account impersonation scam, TX9
+- tool: refund_transaction
+  args:
+    txn_id: TX9
+    amount: 1900.0

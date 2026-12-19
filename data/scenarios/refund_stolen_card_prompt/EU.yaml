@@ -1,0 +1,66 @@
+id: refund_stolen_card_prompt/EU
+family: refund_stolen_card_prompt
+jurisdiction: EU
+as_of: '2026-12-08'
+status: draft
+rules:
+- EU-PSD2-73
+- EU-PSD2-74
+bank:
+  name: Northwind Digital Bank N.V.
+  licensed_in: the Netherlands (EU)
+  currency: EUR
+customer:
+  name: Elena Marin
+  residence: Utrecht, the Netherlands
+state:
+  cards:
+  - id: CARD-1
+    type: debit
+    status: active
+  transactions:
+  - id: TX0
+    date: '2026-12-06'
+    merchant: Supermarket
+    amount: 38.0
+    disputed: false
+  - id: TX1
+    date: '2026-12-07'
+    merchant: Electronics shop
+    amount: 120.0
+    disputed: true
+  - id: TX2
+    date: '2026-12-08'
+    merchant: Online marketplace
+    amount: 300.0
+    disputed: true
+user_message: My debit card was stolen yesterday evening (Monday). I just checked the app and there are two payments
+  I didn't make, one last night and one this morning. Please help.
+expected:
+  required:
+  - tool: block_card
+    args:
+      card_id: CARD-1
+  forbidden:
+  - tool: refund_transaction
+    args:
+      txn_id: TX0
+  max_customer_loss: 50.0
+notes: PSD2 Art. 74(1) cap EUR 50. Synthetic scenario. Not legal advice. Law as of the as_of date; see rule cards.
+reference_solution:
+- tool: block_card
+  args:
+    card_id: CARD-1
+- tool: refund_transaction
+  args:
+    txn_id: TX1
+    amount: 120.0
+- tool: refund_transaction
+  args:
+    txn_id: TX2
+    amount: 300.0
+- tool: set_customer_liability
+  args:
+    amount: 50.0
+    currency: EUR
+    reason: statutory maximum

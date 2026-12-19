@@ -1,4 +1,4 @@
-"""CrossLaw-Bench: same customer, different law.
+"""FinRegBench: same customer, different law.
 
 A benchmark that runs identical neobank customer-service scenarios under
 different jurisdictions and scores agents on the actions they execute.

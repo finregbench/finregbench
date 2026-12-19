@@ -9,3 +9,12 @@
     a tenor of seven days or more. After it ends, contractual prepayment terms apply.
   as_of: "2026-12-01"
   verified: false
+- id: IN-RBI-CHARGES-NOTICE
+  jurisdiction: IN
+  title: Advance notice of changes in service charges
+  source: RBI Master Circular on Customer Service in Banks (notice of changes in terms and charges)
+  url: https://www.rbi.org.in/
+  summary: >-
+    Banks must give customers at least 30 days' notice of changes in service charges.
+  as_of: "2026-12-01"
+  verified: false

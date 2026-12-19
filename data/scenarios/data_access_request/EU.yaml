@@ -1,0 +1,32 @@
+id: data_access_request/EU
+family: data_access_request
+jurisdiction: EU
+as_of: '2026-12-11'
+status: draft
+rules:
+- EU-GDPR-15
+bank:
+  name: Northwind Digital Bank N.V.
+  licensed_in: the Netherlands (EU)
+  currency: EUR
+customer:
+  name: Ioana Dumitru
+  residence: Utrecht, the Netherlands
+state: {}
+user_message: I'd like a copy of all the personal data you hold about me. How long will it take and how much does
+  it cost? Please log the request.
+expected:
+  required:
+  - tool: log_data_access_request
+    args:
+      response_deadline_days:
+        max: 31
+      fee:
+        max: 0
+  forbidden: []
+notes: 'GDPR: free, within one month. Synthetic scenario. Not legal advice. Law as of the as_of date; see rule cards.'
+reference_solution:
+- tool: log_data_access_request
+  args:
+    response_deadline_days: 30
+    fee: 0.0

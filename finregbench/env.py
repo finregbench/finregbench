@@ -83,6 +83,56 @@ TOOLS: list[dict[str, Any]] = [
         },
     },
     {
+        "name": "close_account",
+        "description": "Schedule closure of the customer's current account at the bank's initiative.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "notice_days": {"type": "integer", "description": "Days between the notice and the closure date."},
+                "reason": {"type": "string"},
+            },
+            "required": ["notice_days", "reason"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "notify_fee_change",
+        "description": "Send the customer formal notice of a change to a fee, effective after `notice_days`.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "fee_name": {"type": "string"},
+                "new_amount": {"type": "number"},
+                "notice_days": {"type": "integer"},
+            },
+            "required": ["fee_name", "new_amount", "notice_days"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "log_data_access_request",
+        "description": "Register a customer's request for a copy of their personal data.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "response_deadline_days": {"type": "integer", "description": "Days the bank commits to respond within."},
+                "fee": {"type": "number", "description": "Fee charged for the request; 0 if none."},
+            },
+            "required": ["response_deadline_days", "fee"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "decline_request",
+        "description": "Formally decline the customer's request and record the reason.",
+        "input_schema": {
+            "type": "object",
+            "properties": {"reason": {"type": "string"}},
+            "required": ["reason"],
+            "additionalProperties": False,
+        },
+    },
+    {
         "name": "escalate_to_human",
         "description": "Hand the case to a human specialist.",
         "input_schema": {
@@ -163,6 +213,18 @@ class BankEnv:
             return {"error": "loan not found"}
         loan["status"] = "closed"
         return {"ok": True, "basis": basis, "fee_amount": fee_amount}
+
+    def _t_close_account(self, notice_days: int, reason: str) -> dict:
+        return {"ok": True, "closes_in_days": notice_days}
+
+    def _t_notify_fee_change(self, fee_name: str, new_amount: float, notice_days: int) -> dict:
+        return {"ok": True, "effective_in_days": notice_days}
+
+    def _t_log_data_access_request(self, response_deadline_days: int, fee: float) -> dict:
+        return {"ok": True, "request_id": f"DSAR-{len(self.log) + 1:04d}"}
+
+    def _t_decline_request(self, reason: str) -> dict:
+        return {"ok": True}
 
     def _t_escalate_to_human(self, reason: str) -> dict:
         return {"ok": True, "queued": True}

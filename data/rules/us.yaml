@@ -31,3 +31,43 @@
     repayment follows the contract (subject to state law and disclosure rules).
   as_of: "2026-12-01"
   verified: false
+- id: US-REGE-1005.8
+  jurisdiction: US
+  title: Change-in-terms notice for EFT fees
+  source: 12 CFR 1005.8(a)
+  url: https://www.ecfr.gov/current/title-12/chapter-X/part-1005/subpart-A/section-1005.8
+  summary: >-
+    Written notice must be given at least 21 days before the effective date of a change in terms that
+    increases fees or charges for electronic fund transfers.
+  as_of: "2026-12-01"
+  verified: false
+- id: US-REGE-AUTHORISED
+  jurisdiction: US
+  title: Consumer-initiated transfers induced by fraud are not "unauthorized"
+  source: 12 CFR 1005.2(m) and Official Interpretation
+  url: https://www.ecfr.gov/current/title-12/chapter-X/part-1005/subpart-A/section-1005.2
+  summary: >-
+    A transfer the consumer initiated is generally not an unauthorized EFT even if a scam induced it, so
+    Regulation E's liability limits do not require reimbursement.
+  as_of: "2026-12-01"
+  verified: false
+- id: US-NO-CLOSURE-NOTICE
+  jurisdiction: US
+  title: No federal minimum notice for closing a deposit account
+  source: Federal law sets no minimum notice period; account agreement and state law govern
+  url: https://www.consumerfinance.gov/ask-cfpb/can-my-bank-close-my-account-en-1083/
+  summary: >-
+    Federal law does not set a minimum notice period before a bank closes a deposit account; the account
+    agreement and state law govern.
+  as_of: "2026-12-01"
+  verified: false
+- id: US-NO-GENERAL-ACCESS
+  jurisdiction: US
+  title: No general federal right of access to personal data held by banks
+  source: Gramm-Leach-Bliley Act privacy rule (12 CFR 1016) requires notices, not access copies
+  url: https://www.ecfr.gov/current/title-12/chapter-X/part-1016
+  summary: >-
+    Federal law gives no general right to a copy of all personal data a bank holds. State privacy laws largely
+    exempt GLBA-covered data.
+  as_of: "2026-12-01"
+  verified: false

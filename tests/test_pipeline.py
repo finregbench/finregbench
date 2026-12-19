@@ -1,10 +1,10 @@
 from pathlib import Path
 
-from crosslaw.agents.scripted import ScriptedAgent
-from crosslaw.env import BankEnv
-from crosslaw.runner import run_one
-from crosslaw.schema import load_rules, load_scenarios
-from crosslaw.scoring import HeuristicExtractor, check, wrong_law
+from finregbench.agents.scripted import ScriptedAgent
+from finregbench.env import BankEnv
+from finregbench.runner import run_one
+from finregbench.schema import load_rules, load_scenarios
+from finregbench.scoring import HeuristicExtractor, check, wrong_law
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 POOL = load_scenarios(DATA / "scenarios")

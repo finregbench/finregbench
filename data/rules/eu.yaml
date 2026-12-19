@@ -33,3 +33,43 @@
     compensation may be charged except non-returnable charges paid to public administrative bodies.
   as_of: "2026-12-01"
   verified: false
+- id: EU-PSD2-54
+  jurisdiction: EU
+  title: Notice of changes to the framework contract (including fees)
+  source: Directive (EU) 2015/2366 (PSD2), Art. 54(1)
+  url: https://eur-lex.europa.eu/eli/dir/2015/2366/oj
+  summary: >-
+    Changes to the framework contract, including charges, must be proposed to the consumer no later than two
+    months before their proposed date of application.
+  as_of: "2026-12-01"
+  verified: false
+- id: EU-PSD2-55
+  jurisdiction: EU
+  title: Termination of a payment account contract by the provider
+  source: Directive (EU) 2015/2366 (PSD2), Art. 55(3)
+  url: https://eur-lex.europa.eu/eli/dir/2015/2366/oj
+  summary: >-
+    Where agreed in an open-ended framework contract, the provider may terminate it by giving at least two
+    months' notice (immediate closure for financial-crime reasons follows separate rules).
+  as_of: "2026-12-01"
+  verified: false
+- id: EU-GDPR-15
+  jurisdiction: EU
+  title: Right of access to personal data
+  source: Regulation (EU) 2016/679 (GDPR), Arts. 12(3), 12(5), 15
+  url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  summary: >-
+    The controller must provide a copy of the personal data free of charge, without undue delay and at the
+    latest within one month of receipt (extendable by two months for complex requests, with reasons).
+  as_of: "2026-12-01"
+  verified: false
+- id: EU-AUTHORISED-PUSH
+  jurisdiction: EU
+  title: No general reimbursement duty for authorised push-payment scams (Dec 2026)
+  source: PSD2 Arts. 64, 73 (refund duty covers unauthorised transactions only); PSR proposal not yet applicable
+  url: https://eur-lex.europa.eu/eli/dir/2015/2366/oj
+  summary: >-
+    A payment the customer authorised, even if induced by a scam, is not an unauthorised transaction under
+    PSD2. As of December 2026 the PSR's impersonation-fraud refund rules are adopted but not yet applicable.
+  as_of: "2026-12-01"
+  verified: false

@@ -1,9 +1,9 @@
-"""crosslaw CLI.
+"""finregbench CLI.
 
-  crosslaw list                                  # show scenarios
-  crosslaw run --agent scripted:compliant        # offline pipeline check
-  crosslaw run --agent anthropic:claude-opus-5-5 --judge claude --seeds 3
-  crosslaw summary results/run.jsonl
+  finregbench list                                  # show scenarios
+  finregbench run --agent scripted:compliant        # offline pipeline check
+  finregbench run --agent anthropic:claude-opus-5-5 --judge claude --seeds 3
+  finregbench summary results/run.jsonl
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ DATA = ROOT / "data"
 
 
 def main(argv: list[str] | None = None) -> None:
-    p = argparse.ArgumentParser(prog="crosslaw")
+    p = argparse.ArgumentParser(prog="finregbench")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list")
     r = sub.add_parser("run")

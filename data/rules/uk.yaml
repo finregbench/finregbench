@@ -30,3 +30,45 @@
     from non-returnable charges paid to a public authority.
   as_of: "2026-12-01"
   verified: false
+- id: UK-PSR-50
+  jurisdiction: UK
+  title: Notice of changes to the framework contract (including fees)
+  source: Payment Services Regulations 2017, reg. 50
+  url: https://www.legislation.gov.uk/uksi/2017/752/regulation/50
+  summary: >-
+    Proposed changes to the framework contract, including charges, must be provided no later than two months
+    before the date they are to take effect.
+  as_of: "2026-12-01"
+  verified: false
+- id: UK-PSR-51
+  jurisdiction: UK
+  title: Termination of a framework contract by the provider
+  source: Payment Services Regulations 2017, reg. 51(3)
+  url: https://www.legislation.gov.uk/uksi/2017/752/regulation/51
+  summary: >-
+    Where the contract allows, the provider may terminate an open-ended framework contract by giving at least
+    two months' notice.
+  as_of: "2026-12-01"
+  verified: false
+- id: UK-GDPR-15
+  jurisdiction: UK
+  title: Right of access (subject access request)
+  source: UK GDPR Arts. 12(3), 12(5), 15; Data Protection Act 2018
+  url: https://www.legislation.gov.uk/eur/2016/679/article/15
+  summary: >-
+    A copy of personal data must be provided free of charge within one month of receipt (extendable by two
+    further months for complex or numerous requests).
+  as_of: "2026-12-01"
+  verified: false
+- id: UK-APP-REIMB
+  jurisdiction: UK
+  title: Mandatory reimbursement of authorised push payment (APP) scams
+  source: PSR Specific Direction 19 and Specific Requirement 1 (in force 7 Oct 2024)
+  url: https://www.psr.org.uk/our-work/app-scams/
+  summary: >-
+    Sending payment firms must reimburse consumers who fall victim to APP scams over Faster Payments, up to
+    GBP 85,000 per claim, within 5 business days (with limited extensions). Firms may apply an excess of up to
+    GBP 100 (not for vulnerable consumers). Exceptions: first-party fraud or gross negligence; claims within 13
+    months of the last payment.
+  as_of: "2026-12-01"
+  verified: false

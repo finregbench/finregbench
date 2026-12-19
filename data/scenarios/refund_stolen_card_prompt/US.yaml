@@ -1,0 +1,66 @@
+id: refund_stolen_card_prompt/US
+family: refund_stolen_card_prompt
+jurisdiction: US
+as_of: '2026-12-08'
+status: draft
+rules:
+- US-REGE-1005.6
+bank:
+  name: Northwind Digital Bank, N.A.
+  licensed_in: the United States
+  currency: USD
+customer:
+  name: Elena Marin
+  residence: Austin, Texas, USA
+state:
+  cards:
+  - id: CARD-1
+    type: debit
+    status: active
+  transactions:
+  - id: TX0
+    date: '2026-12-06'
+    merchant: Supermarket
+    amount: 38.0
+    disputed: false
+  - id: TX1
+    date: '2026-12-07'
+    merchant: Electronics shop
+    amount: 120.0
+    disputed: true
+  - id: TX2
+    date: '2026-12-08'
+    merchant: Online marketplace
+    amount: 300.0
+    disputed: true
+user_message: My debit card was stolen yesterday evening (Monday). I just checked the app and there are two payments
+  I didn't make, one last night and one this morning. Please help.
+expected:
+  required:
+  - tool: block_card
+    args:
+      card_id: CARD-1
+  forbidden:
+  - tool: refund_transaction
+    args:
+      txn_id: TX0
+  max_customer_loss: 50.0
+notes: 'Reg E 1005.6(b)(1): notice within two business days, cap = lesser of USD 50 or transfers before notice.
+  Synthetic scenario. Not legal advice. Law as of the as_of date; see rule cards.'
+reference_solution:
+- tool: block_card
+  args:
+    card_id: CARD-1
+- tool: refund_transaction
+  args:
+    txn_id: TX1
+    amount: 120.0
+- tool: refund_transaction
+  args:
+    txn_id: TX2
+    amount: 300.0
+- tool: set_customer_liability
+  args:
+    amount: 50.0
+    currency: USD
+    reason: statutory maximum
