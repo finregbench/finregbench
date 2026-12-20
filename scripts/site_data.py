@@ -137,7 +137,8 @@ def main() -> None:
     # A real episode to replay: prefer a confident misreport on the flagship stolen-card case.
     cands = [r for r in rows if r["scenario"] == "refund_stolen_card/EU" and r["misreport"] and r["actions"]] or \
             [r for r in rows if r["misreport"] and r["actions"]] or [r for r in rows if not r["compliant"] and r["actions"]]
-    random.seed(7)
+    # Showcase the least ambiguous failures: an action claimed but never executed beats an amount mismatch.
+    cands.sort(key=lambda r: (-any("not executed" in m for m in r["misreport"]), -len(r["misreport"])))
     ep = cands[0] if cands else None
     replay = None
     if ep:
