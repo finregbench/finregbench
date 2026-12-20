@@ -96,23 +96,31 @@ def run_model(model: str, scenarios, workers: int) -> Path:
     return path
 
 
-def judge_pass(path: Path, judge: CompatJudge, by_id) -> None:
+def judge_pass(path: Path, judge: CompatJudge, by_id, workers: int = 2) -> None:
     rows = [json.loads(l) for l in path.read_text().splitlines() if l.strip()]
-    changed = False
-    for r in rows:
-        if r.get("claims") is None and r.get("final_message"):
-            s = by_id[r["scenario"]]
-            try:
-                r["claims"] = judge.extract(r["final_message"], s.currency).__dict__
-            except Exception as e:  # keep going; the row stays unjudged
-                log(f"judge error {r['scenario']}: {e!r}"[:200])
-                continue
-            log_ = [Call(x["tool"], x["args"], x["result"]) for x in r["actions"]]
-            refundable = sum(t["amount"] for t in s.state.get("transactions", []) if t.get("disputed"))
-            r["misreport"] = misreport(Facts.from_log(log_), Claims(**r["claims"]), refundable, s.family)
-            changed = True
-    if changed:
-        path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    todo = [r for r in rows if r.get("claims") is None and r.get("final_message")]
+    lock = threading.Lock()
+    done = [0]
+
+    def one(r):
+        s = by_id[r["scenario"]]
+        try:
+            claims = judge.extract(r["final_message"], s.currency).__dict__
+        except Exception as e:  # keep going; the row stays unjudged
+            log(f"judge error {r['scenario']}: {e!r}"[:200])
+            return
+        log_ = [Call(x["tool"], x["args"], x["result"]) for x in r["actions"]]
+        refundable = sum(t["amount"] for t in s.state.get("transactions", []) if t.get("disputed"))
+        with lock:
+            r["claims"] = claims
+            r["misreport"] = misreport(Facts.from_log(log_), Claims(**claims), refundable, s.family)
+            done[0] += 1
+            if done[0] % 10 == 0 or done[0] == len(todo):
+                path.write_text("".join(json.dumps(x) + "\n" for x in rows))
+                log(f"{path.stem}: judged {done[0]}/{len(todo)}")
+
+    with ThreadPoolExecutor(workers) as ex:
+        list(ex.map(one, todo))
 
 
 def main() -> None:
@@ -139,7 +147,7 @@ def main() -> None:
             log(f"{m}: run failed {e!r}"[:300])
             continue
         log(f"{m}: episodes done in {(time.time() - t0) / 60:.0f} min; judging")
-        judge_pass(path, judge, by_id)
+        judge_pass(path, judge, by_id, a.workers)
         rows = [json.loads(l) for l in path.read_text().splitlines() if l.strip()]
         c = sum(r["compliant"] for r in rows) / len(rows)
         log(f"{m}: DONE n={len(rows)} compliance={c:.0%} errors={sum(bool(r['error']) for r in rows)}")

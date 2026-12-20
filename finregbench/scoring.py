@@ -258,6 +258,7 @@ class CompatJudge:
             messages=[{"role": "system", "content": system}, {"role": "user", "content": message}],
             response_format={"type": "json_schema", "json_schema": {"name": "claims", "schema": CLAIMS_SCHEMA}},
             temperature=0,
+            extra_body={"reasoning_effort": "none"},  # extraction needs no reasoning; ~6x faster
         )
         text = re.sub(r"<think>.*?</think>", "", resp.choices[0].message.content or "", flags=re.S).strip()
         try:
