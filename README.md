@@ -78,7 +78,7 @@ no tool calls through Ollama.
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev,anthropic,openai]"
 .venv/bin/pytest -q                                          # offline tests
-.venv/bin/finregbench list                                      # scenarios and rule status
+.venv/bin/finregbench list                                      # scenarios and verification status
 .venv/bin/finregbench run --agent scripted:compliant            # offline pipeline check
 ```
 
@@ -92,12 +92,29 @@ The same harness drives closed and open-weight models:
 | `openai:<model>` | OpenAI API |
 | `ollama:qwen3:8b` | local [Ollama](https://ollama.com), free |
 | `hf:<org/model>` | Hugging Face Inference Providers (`HF_TOKEN`) |
+| `gemini:<model>` | Google Gemini API, OpenAI-compatible endpoint (`GEMINI_API_KEY`) |
 | `openrouter:<model>:free` | OpenRouter free tier (`OPENROUTER_API_KEY`) |
 | `compat:<model>` | any OpenAI-compatible server at `COMPAT_BASE_URL` (vLLM, LM Studio, a cloud GPU box) |
 
 ```bash
-finregbench run --agent ollama:qwen3:8b --agent anthropic:claude-opus-5-5 --judge claude --seeds 3
-finregbench summary results/run.jsonl
+finregbench run --agent anthropic:claude-opus-5-5 --seeds 3 --resume --out results/v03/opus.jsonl
+finregbench stats results/v03/*.jsonl    # rates with 95% CIs (bootstrap over families), seed spread, tokens
+```
+
+`--resume` skips episodes already in the output file, so an interrupted paid run never pays twice;
+`--limit N` caps new episodes per call; `--verified-only` runs verified items only. Every row records the
+item's content hash, the benchmark version and token usage.
+
+### Verification
+
+Items are verified by people against primary sources, never by a model. Records are tied to a hash of each
+item's exact content, so any edit sends the item back to draft. See [docs/VERIFICATION.md](docs/VERIFICATION.md).
+
+```bash
+finregbench verify export --verifier A          # review/A.md (packet) + review/A.csv (worksheet)
+finregbench verify import review/A.csv --verifier A
+finregbench verify status
+finregbench verify agreement A B                # Cohen's kappa between two verifiers
 ```
 
 ### Full local sweep
@@ -116,7 +133,9 @@ python scripts/site_data.py            # rebuild the website data from results/v
 finregbench/         harness: schema, simulated bank (tools), agents, scoring, runner, CLI
 data/rules/          rule cards: paraphrased summaries with citations, never full regulator text
 data/scenarios/      one folder per family, one YAML per jurisdiction
+data/verification/   verification records, one file per verifier
 docs/METHODOLOGY.md  how items are built, labelled and validated
+docs/VERIFICATION.md how items are checked against primary sources
 docs/ROADMAP.md      what comes next
 scripts/             sweep runner, scenario generator, rescoring, website data
 results/v02/         raw v0.2 episodes (JSONL)

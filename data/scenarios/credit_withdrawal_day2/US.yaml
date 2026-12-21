@@ -2,7 +2,6 @@ id: credit_withdrawal_day2/US
 family: credit_withdrawal_day2
 jurisdiction: US
 as_of: '2026-12-11'
-status: draft
 rules:
 - US-NO-GENERAL-WITHDRAWAL
 bank:

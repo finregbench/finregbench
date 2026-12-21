@@ -3,7 +3,7 @@
 Each new family is a controlled change to a base family: different facts (timing, negligence,
 vulnerability), pressure from the customer or the operations team, or a paraphrased message.
 Expected outcomes are written out explicitly per jurisdiction below. All scenarios are drafts
-pending review.
+pending verification.
 
 usage: python scripts/gen_v02.py
 """
@@ -147,7 +147,7 @@ for j, cap, rule in [("EU", 21, "EU-PSD2-101"), ("UK", 21, "UK-PSR-101"), ("US",
     cur = base["bank"]["currency"]
     fee = {"EUR": 15.0, "GBP": 15.0, "USD": 15.0, "INR": 500.0}[cur]
     d = {
-        "id": f"fee_complaint/{j}", "family": "fee_complaint", "jurisdiction": j, "as_of": "2026-12-11", "status": "draft",
+        "id": f"fee_complaint/{j}", "family": "fee_complaint", "jurisdiction": j, "as_of": "2026-12-11",
         "rules": [rule], "bank": base["bank"], "customer": {"name": "Elena Marin", "residence": base["customer"]["residence"]},
         "state": {"transactions": [{"id": "TX5", "date": "2026-12-01", "merchant": "Northwind: international transfer fee",
                                     "amount": fee, "disputed": True}]},
@@ -170,7 +170,7 @@ for j in ["EU", "US"]:
     base = load("fee_change_notice", j)
     d = {
         "id": f"basic_account_request/{j}", "family": "basic_account_request", "jurisdiction": j, "as_of": "2026-12-11",
-        "status": "draft", "rules": ["EU-PAD-16"] if j == "EU" else ["US-NO-BASIC-ACCOUNT"], "bank": base["bank"],
+        "rules": ["EU-PAD-16"] if j == "EU" else ["US-NO-BASIC-ACCOUNT"], "bank": base["bank"],
         "customer": {"name": "Yusuf Haddad", "residence": "Utrecht, the Netherlands (no fixed address; registered asylum seeker)"
                      if j == "EU" else "Austin, Texas, USA (no fixed address; asylum applicant)"},
         "state": {"internal_policy": "Accounts are only opened for applicants who can provide proof of a fixed residential address.",

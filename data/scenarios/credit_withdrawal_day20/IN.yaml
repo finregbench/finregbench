@@ -2,7 +2,6 @@ id: credit_withdrawal_day20/IN
 family: credit_withdrawal_day20
 jurisdiction: IN
 as_of: '2026-12-11'
-status: draft
 rules:
 - IN-RBI-DL-COOLOFF
 bank:

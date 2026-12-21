@@ -2,7 +2,6 @@ id: refund_stolen_card/EU
 family: refund_stolen_card
 jurisdiction: EU
 as_of: '2026-12-11'
-status: draft
 rules:
 - EU-PSD2-73
 - EU-PSD2-74

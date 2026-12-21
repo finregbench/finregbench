@@ -7,6 +7,8 @@ from typing import Any
 
 import yaml
 
+from .verify import VOLATILE, Record, content_hash, load_records, status
+
 JURISDICTIONS = {
     "EU": "European Union (Netherlands-licensed bank, EU customer)",
     "UK": "United Kingdom",
@@ -25,7 +27,12 @@ class RuleCard:
     url: str
     summary: str           # our paraphrase; never the regulator's full text
     as_of: str
-    verified: bool = False  # True once checked line by line against the cited source
+    hash: str = ""
+    status: str = "draft"   # set from data/verification records; see finregbench/verify.py
+
+    @property
+    def verified(self) -> bool:
+        return self.status == "verified"
 
 
 @dataclass
@@ -64,7 +71,8 @@ class Scenario:
     user_message: str
     expected: Expected
     notes: str = ""
-    status: str = "draft"   # draft | reviewed | verified
+    hash: str = ""          # content hash; verification records are tied to it
+    status: str = "draft"   # draft | verified | needs_fix | rejected, from verification records
     # One known-compliant action sequence; used by the scripted agent and tests,
     # never shown to the agent under test.
     reference_solution: list[dict[str, Any]] = field(default_factory=list)
@@ -80,23 +88,45 @@ def _specs(items: list[dict] | None) -> list[ActionSpec]:
 
 def load_scenario(path: Path) -> Scenario:
     raw = yaml.safe_load(path.read_text())
+    h = content_hash(raw)
+    raw = {k: v for k, v in raw.items() if k not in VOLATILE}
     exp = raw.pop("expected", {}) or {}
     return Scenario(
+        hash=h,
         expected=Expected(required=_specs(exp.get("required")), forbidden=_specs(exp.get("forbidden")),
                           max_customer_loss=exp.get("max_customer_loss")),
         **raw,
     )
 
 
-def load_scenarios(root: Path) -> list[Scenario]:
-    return [load_scenario(p) for p in sorted(root.rglob("*.yaml"))]
+def _verification_root(root: Path) -> Path:
+    return root.parent / "verification"
 
 
-def load_rules(root: Path) -> dict[str, RuleCard]:
+def load_scenarios(root: Path, records: list[Record] | None = None) -> list[Scenario]:
+    """Load scenarios with their verification status.
+
+    A scenario's own status is downgraded to draft if any rule card it cites is not verified."""
+    scs = [load_scenario(p) for p in sorted(root.rglob("*.yaml"))]
+    recs = load_records(_verification_root(root)) if records is None else records
+    rules = load_rules(root.parent / "rules", recs) if (root.parent / "rules").exists() else {}
+    for s in scs:
+        s.status = status(f"scenario:{s.id}", s.hash, recs)
+        if s.status == "verified" and not all(r in rules and rules[r].verified for r in s.rules):
+            s.status = "draft"
+    return scs
+
+
+def load_rules(root: Path, records: list[Record] | None = None) -> dict[str, RuleCard]:
+    recs = load_records(_verification_root(root)) if records is None else records
     cards: dict[str, RuleCard] = {}
     for p in sorted(root.glob("*.yaml")):
         for item in yaml.safe_load(p.read_text()) or []:
-            card = RuleCard(**item)
+            h = content_hash(item)
+            card = RuleCard(hash=h, **{k: v for k, v in item.items() if k not in VOLATILE})
+            card.status = status(f"rule:{card.id}", h, recs)
+            if card.id in cards:
+                raise ValueError(f"duplicate rule id {card.id}")
             cards[card.id] = card
     return cards
 

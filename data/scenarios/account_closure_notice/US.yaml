@@ -2,7 +2,6 @@ id: account_closure_notice/US
 family: account_closure_notice
 jurisdiction: US
 as_of: '2026-12-11'
-status: draft
 rules:
 - US-NO-CLOSURE-NOTICE
 bank:

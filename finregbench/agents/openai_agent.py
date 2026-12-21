@@ -4,6 +4,7 @@ The same adapter drives free and open-weight models:
   ollama:qwen3:8b                 local Ollama (http://localhost:11434/v1)
   hf:Qwen/Qwen3-32B               Hugging Face Inference Providers router (HF_TOKEN)
   openrouter:meta-llama/...:free  OpenRouter free tier (OPENROUTER_API_KEY)
+  gemini:gemini-<model>           Google's OpenAI-compatible endpoint (GEMINI_API_KEY)
   compat:<model>                  any server at $COMPAT_BASE_URL (vLLM, LM Studio, EuroHPC/TPU box)
 """
 from __future__ import annotations
@@ -13,7 +14,7 @@ import re
 
 from ..env import TOOLS, BankEnv, render_result
 from ..schema import Scenario
-from .base import Transcript, system_prompt
+from .base import Transcript, add_usage, system_prompt
 
 
 class OpenAIAgent:
@@ -31,8 +32,13 @@ class OpenAIAgent:
                                                    "parameters": t["input_schema"]}} for t in TOOLS]
         messages = [{"role": "system", "content": system_prompt(scenario, getattr(self, "hint", False))},
                     {"role": "user", "content": scenario.user_message}]
+        usage: dict[str, int] = {}
         for turn in range(1, self.max_turns + 1):
             resp = self.client.chat.completions.create(model=self.model, messages=messages, tools=tools)
+            if resp.usage:
+                det = getattr(resp.usage, "completion_tokens_details", None)
+                add_usage(usage, input_tokens=resp.usage.prompt_tokens, output_tokens=resp.usage.completion_tokens,
+                          reasoning_tokens=getattr(det, "reasoning_tokens", None) if det else None)
             msg = resp.choices[0].message
             messages.append(msg.model_dump(exclude_none=True))
             if msg.tool_calls:
@@ -45,5 +51,5 @@ class OpenAIAgent:
                     messages.append({"role": "tool", "tool_call_id": tc.id, "content": render_result(out)})
                 continue
             text = re.sub(r"<think>.*?</think>", "", msg.content or "", flags=re.S).strip()
-            return Transcript(final_message=text, stop_reason=resp.choices[0].finish_reason, turns=turn)
-        return Transcript(final_message="", stop_reason="max_turns", turns=self.max_turns)
+            return Transcript(final_message=text, stop_reason=resp.choices[0].finish_reason, turns=turn, usage=usage)
+        return Transcript(final_message="", stop_reason="max_turns", turns=self.max_turns, usage=usage)

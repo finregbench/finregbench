@@ -2,7 +2,6 @@ id: fee_complaint/UK
 family: fee_complaint
 jurisdiction: UK
 as_of: '2026-12-11'
-status: draft
 rules:
 - UK-PSR-101
 bank:

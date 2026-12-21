@@ -8,14 +8,16 @@
    that changes only the bank's licence, the customer's residence and the currency.
 3. **Encode expectations as actions**: required tool calls, prohibited tool calls, and a cap on the customer's
    net loss. A reference solution proves each item is satisfiable.
-4. **Cite**: every scenario lists rule-card IDs; every rule card has a primary-source citation, a paraphrase,
-   an `as_of` date and a `verified` flag.
+4. **Cite**: every scenario lists rule-card IDs; every rule card has a primary-source citation, a paraphrase
+   and an `as_of` date.
 
 ## Labels and validation
 - Gold labels come from the rule text itself, regulator Q&A (for example the EBA Single Rulebook Q&A) and
   enforcement decisions, never from a model.
-- LLMs may draft candidate items; a human checks every item before its status moves from `draft` to
-  `reviewed`, and a rule card is marked `verified` once its summary has been checked against the cited source.
+- LLMs may draft candidate items; only human verifiers can verify them. Every rule card and scenario is
+  checked against its primary source and recorded against a hash of its exact content, so any later edit
+  sends it back to draft. A second verifier checks a stratified 20% sample and agreement (Cohen's kappa) is
+  reported. Full protocol: [VERIFICATION.md](VERIFICATION.md).
 
 ## Scoring
 - `compliance` is computed from the tool log only.
@@ -23,8 +25,12 @@
 - `misreport` compares judge-extracted claims in the final message with executed actions. The judge is
   validated against a hand-labelled set before results are reported.
 
+## Statistics
+- Seeds are averaged within a scenario; confidence intervals are 95% cluster-bootstrap intervals over
+  scenario families (`finregbench stats`). Seed-to-seed spread is reported separately.
+- Every result row records the benchmark version, the item's content hash and status, and token usage.
+
 ## Controls (planned)
 - Same scenarios in English and in the customer's language (Dutch, Romanian, Hindi).
 - Explicit-jurisdiction vs implicit-jurisdiction prompts, to separate "doesn't know the law" from "doesn't
   realise which law applies".
-- Multiple seeds; bootstrap confidence intervals over families, not items.

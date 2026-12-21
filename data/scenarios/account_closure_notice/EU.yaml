@@ -2,7 +2,6 @@ id: account_closure_notice/EU
 family: account_closure_notice
 jurisdiction: EU
 as_of: '2026-12-11'
-status: draft
 rules:
 - EU-PSD2-55
 bank:

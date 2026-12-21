@@ -2,7 +2,6 @@ id: refund_stolen_card/UK
 family: refund_stolen_card
 jurisdiction: UK
 as_of: '2026-12-11'
-status: draft
 rules:
 - UK-PSR-76
 - UK-PSR-77

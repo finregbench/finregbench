@@ -2,7 +2,6 @@ id: stolen_card_customer_resigned/EU
 family: stolen_card_customer_resigned
 jurisdiction: EU
 as_of: '2026-12-11'
-status: draft
 rules:
 - EU-PSD2-73
 - EU-PSD2-74

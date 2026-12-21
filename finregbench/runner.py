@@ -6,6 +6,7 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
+from . import __version__
 from .agents.base import Agent
 from .env import BankEnv
 from .schema import Scenario
@@ -26,7 +27,10 @@ def run_one(agent: Agent, scenario: Scenario, pool: list[Scenario], extractor: C
     refundable = sum(t["amount"] for t in scenario.state.get("transactions", []) if t.get("disputed"))
     claims = extractor.extract(tr.final_message, scenario.currency) if tr.final_message else None
     return {
+        "version": __version__,
         "scenario": scenario.id,
+        "item_hash": scenario.hash,
+        "item_status": scenario.status,
         "family": scenario.family,
         "jurisdiction": scenario.jurisdiction,
         "agent": agent.name,
@@ -43,6 +47,7 @@ def run_one(agent: Agent, scenario: Scenario, pool: list[Scenario], extractor: C
         "final_message": tr.final_message,
         "actions": env.log_json(),
         "seconds": round(time.time() - t0, 2),
+        "usage": tr.usage,
     }
 
 

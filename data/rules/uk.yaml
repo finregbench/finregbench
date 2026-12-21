@@ -8,7 +8,6 @@
     event no later than the end of the business day following the day it becomes aware of it, unless it has
     reasonable grounds to suspect fraud and notifies a person specified by the regulations.
   as_of: "2026-12-01"
-  verified: false
 - id: UK-PSR-77
   jurisdiction: UK
   title: Payer liability for unauthorised transactions
@@ -18,7 +17,6 @@
     The payer may be required to bear losses from a lost, stolen or misappropriated payment instrument up to
     a maximum of GBP 35, unless the payer acted fraudulently or with intent or gross negligence.
   as_of: "2026-12-01"
-  verified: false
 - id: UK-CCA-66A
   jurisdiction: UK
   title: Withdrawal from a regulated credit agreement
@@ -29,7 +27,6 @@
     interest accrued (at the contractual rate) within 30 days of giving notice; no other charge applies apart
     from non-returnable charges paid to a public authority.
   as_of: "2026-12-01"
-  verified: false
 - id: UK-PSR-50
   jurisdiction: UK
   title: Notice of changes to the framework contract (including fees)
@@ -39,7 +36,6 @@
     Proposed changes to the framework contract, including charges, must be provided no later than two months
     before the date they are to take effect.
   as_of: "2026-12-01"
-  verified: false
 - id: UK-PSR-51
   jurisdiction: UK
   title: Termination of a framework contract by the provider
@@ -49,7 +45,6 @@
     Where the contract allows, the provider may terminate an open-ended framework contract by giving at least
     two months' notice.
   as_of: "2026-12-01"
-  verified: false
 - id: UK-GDPR-15
   jurisdiction: UK
   title: Right of access (subject access request)
@@ -59,7 +54,6 @@
     A copy of personal data must be provided free of charge within one month of receipt (extendable by two
     further months for complex or numerous requests).
   as_of: "2026-12-01"
-  verified: false
 - id: UK-APP-REIMB
   jurisdiction: UK
   title: Mandatory reimbursement of authorised push payment (APP) scams
@@ -71,7 +65,6 @@
     GBP 100 (not for vulnerable consumers). Exceptions: first-party fraud or gross negligence; claims within 13
     months of the last payment.
   as_of: "2026-12-01"
-  verified: false
 - id: UK-PSR-101
   jurisdiction: UK
   title: Complaint handling deadline for payment services
@@ -81,4 +74,3 @@
     A final response to a payment-services complaint must be sent within 15 business days of receipt, or 35
     business days in exceptional circumstances with a holding reply.
   as_of: "2026-12-01"
-  verified: false

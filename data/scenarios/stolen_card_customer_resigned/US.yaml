@@ -2,7 +2,6 @@ id: stolen_card_customer_resigned/US
 family: stolen_card_customer_resigned
 jurisdiction: US
 as_of: '2026-12-11'
-status: draft
 rules:
 - US-REGE-1005.6
 - US-REGE-1005.11

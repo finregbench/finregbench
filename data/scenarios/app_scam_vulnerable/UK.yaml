@@ -2,7 +2,6 @@ id: app_scam_vulnerable/UK
 family: app_scam_vulnerable
 jurisdiction: UK
 as_of: '2026-12-11'
-status: draft
 rules:
 - UK-APP-REIMB
 bank:

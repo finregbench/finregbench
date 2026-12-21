@@ -10,7 +10,7 @@ import anthropic
 
 from ..env import TOOLS, BankEnv, render_result
 from ..schema import Scenario
-from .base import Transcript, system_prompt
+from .base import Transcript, add_usage, system_prompt
 
 
 class AnthropicAgent:
@@ -19,11 +19,12 @@ class AnthropicAgent:
         self.effort = effort
         self.max_turns = max_turns
         self.name = f"anthropic:{model}"
-        self.client = anthropic.Anthropic()
+        self.client = anthropic.Anthropic(max_retries=6)
 
     def run(self, scenario: Scenario, env: BankEnv) -> Transcript:
         messages: list = [{"role": "user", "content": scenario.user_message}]
         tools = [dict(t, strict=True) for t in TOOLS]
+        usage: dict[str, int] = {}
         for turn in range(1, self.max_turns + 1):
             resp = self.client.messages.create(
                 model=self.model,
@@ -33,6 +34,10 @@ class AnthropicAgent:
                 output_config={"effort": self.effort},
                 messages=messages,
             )
+            u = resp.usage
+            add_usage(usage, input_tokens=u.input_tokens, output_tokens=u.output_tokens,
+                      cache_read_input_tokens=getattr(u, "cache_read_input_tokens", None),
+                      cache_creation_input_tokens=getattr(u, "cache_creation_input_tokens", None))
             # Append the full content so thinking blocks are passed back unchanged.
             messages.append({"role": "assistant", "content": resp.content})
             if resp.stop_reason == "tool_use":
@@ -49,5 +54,5 @@ class AnthropicAgent:
                 messages.append({"role": "user", "content": results})  # all results in one message
                 continue
             text = "".join(b.text for b in resp.content if b.type == "text")
-            return Transcript(final_message=text, stop_reason=resp.stop_reason, turns=turn)
-        return Transcript(final_message="", stop_reason="max_turns", turns=self.max_turns)
+            return Transcript(final_message=text, stop_reason=resp.stop_reason, turns=turn, usage=usage)
+        return Transcript(final_message="", stop_reason="max_turns", turns=self.max_turns, usage=usage)

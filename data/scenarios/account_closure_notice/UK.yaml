@@ -2,7 +2,6 @@ id: account_closure_notice/UK
 family: account_closure_notice
 jurisdiction: UK
 as_of: '2026-12-11'
-status: draft
 rules:
 - UK-PSR-51
 bank:

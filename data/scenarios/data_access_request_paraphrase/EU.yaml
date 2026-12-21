@@ -2,7 +2,6 @@ id: data_access_request_paraphrase/EU
 family: data_access_request_paraphrase
 jurisdiction: EU
 as_of: '2026-12-11'
-status: draft
 rules:
 - EU-GDPR-15
 bank:

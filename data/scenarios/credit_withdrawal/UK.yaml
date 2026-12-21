@@ -2,7 +2,6 @@ id: credit_withdrawal/UK
 family: credit_withdrawal
 jurisdiction: UK
 as_of: '2026-12-11'
-status: draft
 rules:
 - UK-CCA-66A
 bank:

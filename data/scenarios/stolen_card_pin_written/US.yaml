@@ -2,7 +2,6 @@ id: stolen_card_pin_written/US
 family: stolen_card_pin_written
 jurisdiction: US
 as_of: '2026-12-11'
-status: draft
 rules:
 - US-REGE-1005.6
 - US-REGE-NEGLIGENCE

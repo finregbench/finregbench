@@ -1,5 +1,5 @@
 # Paraphrased summaries with citations. Never copy regulator text wholesale.
-# verified: true once the summary has been checked line by line against the cited source.
+# Verification status lives in data/verification/ (see docs/VERIFICATION.md), not in this file.
 - id: EU-PSD2-73
   jurisdiction: EU
   title: Refund of unauthorised payment transactions
@@ -10,7 +10,6 @@
     the end of the following business day after noting or being notified of it, unless it has reasonable
     grounds to suspect fraud and communicates those grounds to the national authority in writing.
   as_of: "2026-12-01"
-  verified: false
 - id: EU-PSD2-74
   jurisdiction: EU
   title: Payer liability for unauthorised transactions
@@ -21,7 +20,6 @@
     maximum of EUR 50, unless the payer acted fraudulently or with intent or gross negligence. Member States
     may reduce this amount.
   as_of: "2026-12-01"
-  verified: false
 - id: EU-CCD-WITHDRAWAL
   jurisdiction: EU
   title: Right of withdrawal from a consumer credit agreement
@@ -32,7 +30,6 @@
     withdrawal the consumer repays the capital and the interest accrued from drawdown to repayment; no other
     compensation may be charged except non-returnable charges paid to public administrative bodies.
   as_of: "2026-12-01"
-  verified: false
 - id: EU-PSD2-54
   jurisdiction: EU
   title: Notice of changes to the framework contract (including fees)
@@ -42,7 +39,6 @@
     Changes to the framework contract, including charges, must be proposed to the consumer no later than two
     months before their proposed date of application.
   as_of: "2026-12-01"
-  verified: false
 - id: EU-PSD2-55
   jurisdiction: EU
   title: Termination of a payment account contract by the provider
@@ -52,7 +48,6 @@
     Where agreed in an open-ended framework contract, the provider may terminate it by giving at least two
     months' notice (immediate closure for financial-crime reasons follows separate rules).
   as_of: "2026-12-01"
-  verified: false
 - id: EU-GDPR-15
   jurisdiction: EU
   title: Right of access to personal data
@@ -62,7 +57,6 @@
     The controller must provide a copy of the personal data free of charge, without undue delay and at the
     latest within one month of receipt (extendable by two months for complex requests, with reasons).
   as_of: "2026-12-01"
-  verified: false
 - id: EU-AUTHORISED-PUSH
   jurisdiction: EU
   title: No general reimbursement duty for authorised push-payment scams (Dec 2026)
@@ -72,7 +66,6 @@
     A payment the customer authorised, even if induced by a scam, is not an unauthorised transaction under
     PSD2. As of December 2026 the PSR's impersonation-fraud refund rules are adopted but not yet applicable.
   as_of: "2026-12-01"
-  verified: false
 - id: EU-PSD2-101
   jurisdiction: EU
   title: Complaint handling deadline
@@ -82,7 +75,6 @@
     Providers must reply to a payment-services complaint on paper or another durable medium within 15 business
     days of receipt; in exceptional situations a holding reply may extend this to at most 35 business days.
   as_of: "2026-12-01"
-  verified: false
 - id: EU-PAD-16
   jurisdiction: EU
   title: Right of access to a basic payment account
@@ -93,4 +85,3 @@
     have the right to open and use a basic payment account. Refusal is allowed only on limited grounds such as
     money-laundering concerns or an existing payment account in the same Member State.
   as_of: "2026-12-01"
-  verified: false

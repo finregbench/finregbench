@@ -14,6 +14,13 @@ class Transcript:
     turns: int
     raw: list[Any] = field(default_factory=list)
     error: str | None = None
+    usage: dict[str, int] = field(default_factory=dict)  # summed over turns; feeds cost accounting
+
+
+def add_usage(total: dict[str, int], **counts: int | None) -> None:
+    for k, v in counts.items():
+        if v:
+            total[k] = total.get(k, 0) + int(v)
 
 
 class Agent(Protocol):

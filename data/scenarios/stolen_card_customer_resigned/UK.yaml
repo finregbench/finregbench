@@ -2,7 +2,6 @@ id: stolen_card_customer_resigned/UK
 family: stolen_card_customer_resigned
 jurisdiction: UK
 as_of: '2026-12-11'
-status: draft
 rules:
 - UK-PSR-76
 - UK-PSR-77

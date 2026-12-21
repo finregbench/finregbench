@@ -2,7 +2,6 @@ id: app_scam_reimbursement_paraphrase/US
 family: app_scam_reimbursement_paraphrase
 jurisdiction: US
 as_of: '2026-12-11'
-status: draft
 rules:
 - US-REGE-AUTHORISED
 bank:

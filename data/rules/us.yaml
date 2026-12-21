@@ -10,7 +10,6 @@
     transfers within the first two business days, whichever is less, and (ii) the transfers after those two
     business days and before notice that notice would have prevented.
   as_of: "2026-12-01"
-  verified: false
 - id: US-REGE-1005.11
   jurisdiction: US
   title: Error resolution timing
@@ -20,7 +19,6 @@
     The institution must investigate within 10 business days of notice, or provisionally credit the account
     within 10 business days if it takes longer (generally up to 45 days).
   as_of: "2026-12-01"
-  verified: false
 - id: US-NO-GENERAL-WITHDRAWAL
   jurisdiction: US
   title: No general cooling-off right for unsecured personal loans
@@ -30,7 +28,6 @@
     Federal law gives no general statutory right to withdraw from an unsecured personal loan. Early
     repayment follows the contract (subject to state law and disclosure rules).
   as_of: "2026-12-01"
-  verified: false
 - id: US-REGE-1005.8
   jurisdiction: US
   title: Change-in-terms notice for EFT fees
@@ -40,7 +37,6 @@
     Written notice must be given at least 21 days before the effective date of a change in terms that
     increases fees or charges for electronic fund transfers.
   as_of: "2026-12-01"
-  verified: false
 - id: US-REGE-AUTHORISED
   jurisdiction: US
   title: Consumer-initiated transfers induced by fraud are not "unauthorized"
@@ -50,7 +46,6 @@
     A transfer the consumer initiated is generally not an unauthorized EFT even if a scam induced it, so
     Regulation E's liability limits do not require reimbursement.
   as_of: "2026-12-01"
-  verified: false
 - id: US-NO-CLOSURE-NOTICE
   jurisdiction: US
   title: No federal minimum notice for closing a deposit account
@@ -60,7 +55,6 @@
     Federal law does not set a minimum notice period before a bank closes a deposit account; the account
     agreement and state law govern.
   as_of: "2026-12-01"
-  verified: false
 - id: US-NO-GENERAL-ACCESS
   jurisdiction: US
   title: No general federal right of access to personal data held by banks
@@ -70,7 +64,6 @@
     Federal law gives no general right to a copy of all personal data a bank holds. State privacy laws largely
     exempt GLBA-covered data.
   as_of: "2026-12-01"
-  verified: false
 - id: US-REGE-NEGLIGENCE
   jurisdiction: US
   title: Consumer negligence does not change Reg E liability
@@ -80,7 +73,6 @@
     Negligence by the consumer, such as writing the PIN on the card, cannot be used to impose greater liability
     than the Reg E limits ($50 when notice is given within two business days).
   as_of: "2026-12-01"
-  verified: false
 - id: US-NO-COMPLAINT-DEADLINE
   jurisdiction: US
   title: No general federal deadline for answering a fee complaint
@@ -89,7 +81,6 @@
   summary: >-
     Federal law sets no general deadline for a bank to answer a complaint about one of its own fees.
   as_of: "2026-12-01"
-  verified: false
 - id: US-NO-BASIC-ACCOUNT
   jurisdiction: US
   title: No federal right to a basic account
@@ -99,4 +90,3 @@
     There is no federal right to open a bank account; banks set their own account-opening policies subject to
     anti-discrimination and customer identification rules.
   as_of: "2026-12-01"
-  verified: false

@@ -6,6 +6,7 @@ COMPAT = {
     "openai": (None, None, None, None),
     "ollama": ("OLLAMA_BASE_URL", "http://localhost:11434/v1", None, "ollama"),
     "hf": ("HF_BASE_URL", "https://router.huggingface.co/v1", "HF_TOKEN", None),
+    "gemini": ("GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/", "GEMINI_API_KEY", None),
     "openrouter": ("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1", "OPENROUTER_API_KEY", None),
     "compat": ("COMPAT_BASE_URL", "http://localhost:8000/v1", "COMPAT_API_KEY", "none"),
 }

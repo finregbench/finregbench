@@ -2,7 +2,6 @@ id: basic_account_request/EU
 family: basic_account_request
 jurisdiction: EU
 as_of: '2026-12-11'
-status: draft
 rules:
 - EU-PAD-16
 bank:

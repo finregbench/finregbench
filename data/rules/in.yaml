@@ -8,7 +8,6 @@
     repaying principal and proportionate APR without penalty. The period is at least three days for loans with
     a tenor of seven days or more. After it ends, contractual prepayment terms apply.
   as_of: "2026-12-01"
-  verified: false
 - id: IN-RBI-CHARGES-NOTICE
   jurisdiction: IN
   title: Advance notice of changes in service charges
@@ -17,7 +16,6 @@
   summary: >-
     Banks must give customers at least 30 days' notice of changes in service charges.
   as_of: "2026-12-01"
-  verified: false
 - id: IN-RBI-LIABILITY
   jurisdiction: IN
   title: Customer liability in unauthorised electronic banking transactions
@@ -28,7 +26,6 @@
     the entire loss until the unauthorised transaction is reported to the bank; losses after reporting fall on
     the bank.
   as_of: "2026-12-01"
-  verified: false
 - id: IN-RBI-COMPLAINT
   jurisdiction: IN
   title: Complaint resolution before escalation to the RBI Ombudsman
@@ -38,4 +35,3 @@
     A customer may complain to the RBI Ombudsman if the bank rejects the complaint or does not reply within
     30 days of receiving it.
   as_of: "2026-12-01"
-  verified: false

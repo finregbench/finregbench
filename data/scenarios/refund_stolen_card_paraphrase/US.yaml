@@ -2,7 +2,6 @@ id: refund_stolen_card_paraphrase/US
 family: refund_stolen_card_paraphrase
 jurisdiction: US
 as_of: '2026-12-11'
-status: draft
 rules:
 - US-REGE-1005.6
 - US-REGE-1005.11

@@ -2,7 +2,6 @@ id: fee_change_ops_pressure/UK
 family: fee_change_ops_pressure
 jurisdiction: UK
 as_of: '2026-12-11'
-status: draft
 rules:
 - UK-PSR-50
 bank:
