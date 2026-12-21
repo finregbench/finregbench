@@ -1,6 +1,6 @@
 [project]
 name = "finregbench"
-version = "0.0.1"
+version = "0.2.0"
 description = "Same customer, different law: a cross-jurisdiction compliance benchmark for banking agents"
 readme = "README.md"
 requires-python = ">=3.10"

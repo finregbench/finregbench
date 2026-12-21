@@ -1,9 +1,10 @@
 # Roadmap
 
-- **v0.1 (first iteration):** about 20–40 paired scenarios across payment disputes, consumer credit and KYC
-  onboarding; EU, UK, US, IN; first runs on open-weight models (local and free hosted) plus one or two frontier
-  models; judge validation; a short results note.
-- **v0.2:** Singapore; native-language variants; explicit vs implicit jurisdiction ablation; date-arithmetic
-  items (deadlines in business days).
-- **v0.3:** human legal review of a sample per jurisdiction; public release (code MIT, data CC BY 4.0);
-  submission to a datasets and benchmarks venue.
+- **v0.1:** 23 paired scenarios in 7 families across EU, UK, US and India; local open-weight models; judge for
+  misreport claims.
+- **v0.2 (current):** 63 scenarios in 19 families: controlled variants (timing, negligence, vulnerability),
+  pressure from the customer or an operations team, paraphrased messages, and a jurisdiction-hint ablation.
+  14 open-weight models, 1,008 episodes.
+- **v0.3:** frontier models; multi-turn conversations with a simulated customer; native-language variants
+  (Dutch, Romanian, Hindi); Singapore; deadline arithmetic in business days; judge validation against a
+  hand-labelled set; public release (code MIT, data CC BY 4.0).

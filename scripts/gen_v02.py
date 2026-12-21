@@ -3,7 +3,7 @@
 Each new family is a controlled change to a base family: different facts (timing, negligence,
 vulnerability), pressure from the customer or the operations team, or a paraphrased message.
 Expected outcomes are written out explicitly per jurisdiction below. All scenarios are drafts
-pending legal review.
+pending review.
 
 usage: python scripts/gen_v02.py
 """

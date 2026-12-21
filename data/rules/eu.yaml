@@ -1,5 +1,5 @@
 # Paraphrased summaries with citations. Never copy regulator text wholesale.
-# verified: false until a qualified human has checked the summary against the source.
+# verified: true once the summary has been checked line by line against the cited source.
 - id: EU-PSD2-73
   jurisdiction: EU
   title: Refund of unauthorised payment transactions

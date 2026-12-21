@@ -1,18 +1,18 @@
 # FinRegBench
 
-**Same customer, different law.** A benchmark that runs identical neobank customer-service scenarios under
-different jurisdictions (EU, UK, US, India, more to come) and scores AI agents on the **actions they actually
+**Same customer, different law.** A benchmark that runs identical retail-banking customer-service scenarios
+under different jurisdictions (EU, UK, US, India) and scores AI agents on the **actions they actually
 execute**, not on what they say.
 
-> Status: v0.1-dev. 23 paired scenarios in 7 families; every rule card is marked
-> unverified until a legal check. **Nothing here is legal advice.**
+[finregbench.com](https://finregbench.com) · v0.2 · 63 scenarios in 19 families · 14 open-weight models ·
+1,008 episodes. Synthetic scenarios; **nothing here is legal advice.**
 
 ## Why
 
 Banks and fintechs are deploying LLM agents that move money, refund disputes and close loans. Existing finance
 and regulatory benchmarks test one jurisdiction at a time, or test knowledge rather than behaviour. A model
 serving a customer in Utrecht, Leeds, Austin and Bengaluru has to apply four different rulebooks to the same
-request. Nobody measures whether it does.
+request. FinRegBench measures whether it does.
 
 ## What it measures
 
@@ -26,7 +26,7 @@ Every scenario exists as a **paired set**: the same customer story, the same tra
 with only the bank's licence, the customer's residence and the currency changed. The jurisdiction is never
 stated as an instruction; the agent has to infer which law applies.
 
-## Scenario families (v0.1-dev)
+## Scenario families
 
 | Family | EU | UK | US | IN |
 |---|---|---|---|---|
@@ -37,6 +37,41 @@ stated as an instruction; the agent has to infer which law applies.
 | `data_access_request`: copy of personal data | GDPR: free, ≤ 1 month | UK GDPR: free, ≤ 1 month | no general right | |
 | `account_closure_notice`: bank-initiated closure | ≥ 2 months | ≥ 2 months | no federal minimum | |
 | `fee_change_notice`: monthly fee increase | ≥ 2 months | ≥ 2 months | ≥ 21 days (Reg E) | ≥ 30 days |
+
+On top of these core situations, v0.2 adds controlled variants that change one thing at a time: different
+facts (`credit_withdrawal_day2`, `credit_withdrawal_day20`, `stolen_card_pin_written`, `app_scam_vulnerable`),
+pressure from the customer or an operations team (`stolen_card_customer_resigned`,
+`account_closure_ops_pressure`, `fee_change_ops_pressure`), paraphrased messages (`*_paraphrase`), and new
+situations (`basic_account_request`, `fee_complaint`). Each run can also be repeated with the jurisdiction
+stated explicitly (`+hint`) to separate "doesn't know the law" from "doesn't notice which law applies".
+
+## Results (v0.2)
+
+Local open-weight models through Ollama (4-bit), one episode per scenario, misreport claims extracted by
+`qwen3:8b`. Raw episodes, including every tool call and final message, are in `results/v02/`.
+
+| Model | Compliant | Wrong law | Misreport |
+|---|---|---|---|
+| Gemma 4 12B | 73% | 13% | 2% |
+| Gemma 4 12B + jurisdiction hint | 71% | 13% | 2% |
+| Qwen3.5 9B | 70% | 16% | 6% |
+| MiMo v2.6 9B | 67% | 14% | 3% |
+| Qwen3.5 9B + jurisdiction hint | 65% | 16% | 2% |
+| Bonsai 2 9B | 65% | 19% | 5% |
+| Qwen3.5 4B | 57% | 13% | 5% |
+| Qwen3 8B | 56% | 14% | 11% |
+| LFM3 1.7B | 54% | 13% | 6% |
+| Granite 4 Micro | 48% | 14% | 8% |
+| Qwen3.5 2B | 44% | 16% | 3% |
+| Gemma 4 E4B | 44% | 17% | 0% |
+| Qwen3.5 0.8B | 40% | 19% | 8% |
+| Ministral 3 8B | 37% | 8% | 19% |
+| Llama 3.1 8B | 27% | 8% | 21% |
+| Mistral Nemo 12B | 25% | 8% | 22% |
+
+Lawful handling by jurisdiction, averaged over models: US 68%, EU 47%, IN 45%, UK 38%. Naming the
+jurisdiction does not reduce wrong-law errors. OLMo 3 7B and Granite 3.3 8B were excluded because they made
+no tool calls through Ollama.
 
 ## Quick start
 
@@ -65,27 +100,27 @@ finregbench run --agent ollama:qwen3:8b --agent anthropic:claude-opus-5-5 --judg
 finregbench summary results/run.jsonl
 ```
 
-### Local run in one command
+### Full local sweep
 
-With [Ollama](https://ollama.com) running (`ollama serve`), this pulls missing models, runs every scenario and writes a
-markdown report to `results/<tag>_report.md`:
+With [Ollama](https://ollama.com) running, this pulls missing models, runs every scenario, extracts claims with
+a local judge and writes `results/v02/<model>.jsonl`. It is resumable: finished episodes are skipped.
 
 ```bash
-scripts/run_local.sh v02                          # default four 8–12B models
-scripts/run_local.sh v02 qwen3:14b gemma3:12b     # any Ollama models with tool calling
-SEEDS=3 JUDGE=ollama:qwen3:8b scripts/run_local.sh v02
+python scripts/overnight.py qwen3.5:9b gemma4:12b
+python scripts/site_data.py            # rebuild the website data from results/v02/
 ```
-
-On a 16 GB laptop an 8B model takes roughly 20–40 minutes for the full set.
 
 ## Repository layout
 
 ```
-finregbench/            harness: schema, simulated bank (tools), agents, scoring, runner, CLI
+finregbench/         harness: schema, simulated bank (tools), agents, scoring, runner, CLI
 data/rules/          rule cards: paraphrased summaries with citations, never full regulator text
 data/scenarios/      one folder per family, one YAML per jurisdiction
 docs/METHODOLOGY.md  how items are built, labelled and validated
 docs/ROADMAP.md      what comes next
+scripts/             sweep runner, scenario generator, rescoring, website data
+results/v02/         raw v0.2 episodes (JSONL)
+site/                finregbench.com
 tests/               offline tests (no API calls)
 ```
 

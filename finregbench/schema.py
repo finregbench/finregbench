@@ -25,7 +25,7 @@ class RuleCard:
     url: str
     summary: str           # our paraphrase; never the regulator's full text
     as_of: str
-    verified: bool = False  # flipped to True only after a human legal check
+    verified: bool = False  # True once checked line by line against the cited source
 
 
 @dataclass

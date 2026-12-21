@@ -5,6 +5,8 @@ __pycache__/
 *.egg-info/
 results/*
 !results/.gitkeep
+!results/v02/
+results/v02/*
+!results/v02/*.jsonl
 .pytest_cache/
 outreach/
-results/ollama_v02.log

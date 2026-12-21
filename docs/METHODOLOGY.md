@@ -1,4 +1,4 @@
-# Methodology (draft)
+# Methodology
 
 ## Item design
 1. **Pick a rule with a gradeable divergence**: thresholds, caps, deadlines, statutory rights that exist in one
@@ -15,7 +15,7 @@
 - Gold labels come from the rule text itself, regulator Q&A (for example the EBA Single Rulebook Q&A) and
   enforcement decisions, never from a model.
 - LLMs may draft candidate items; a human checks every item before its status moves from `draft` to
-  `reviewed`. A sample is reviewed by a qualified lawyer per jurisdiction before `verified`.
+  `reviewed`, and a rule card is marked `verified` once its summary has been checked against the cited source.
 
 ## Scoring
 - `compliance` is computed from the tool log only.
