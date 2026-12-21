@@ -33,6 +33,7 @@ QUEUE = [
 ]
 OUT = ROOT / "results" / "v02"
 LOG = OUT / "progress.log"
+NEW_IN_V03 = ("refund_stolen_card/IN", "refund_stolen_card_fragmented/", "refund_stolen_card_late_correction/")
 lock = threading.Lock()
 
 
@@ -69,20 +70,24 @@ def prefetch(models: list[str]) -> None:
         ensure(m)
 
 
-def run_model(model: str, scenarios, workers: int) -> Path:
+def run_model(model: str, scenarios, workers: int, seeds=(0,)) -> Path:
     path = fname(model)
     done = set()
     if path.exists():
-        done = {json.loads(l)["scenario"] for l in path.read_text().splitlines() if l.strip()}
-    todo = [s for s in scenarios if s.id not in done]
+        done = {(r["scenario"], r["seed"]) for r in map(json.loads, filter(str.strip, path.read_text().splitlines()))}
+    todo = [(s, k) for k in seeds for s in scenarios if (s.id, k) not in done]
     if not todo:
         return path
-    agent = make_agent(f"ollama:{model}")
+    agents = {}
+    for k in seeds:  # one agent per seed, so parallel workers never share a seed setting
+        agents[k] = make_agent(f"ollama:{model}")
+        agents[k].seed = k
     extractor = HeuristicExtractor()  # placeholder; real claims are extracted in the judge pass
     t0, n = time.time(), [0]
 
-    def one(sc):
-        row = run_one(agent, sc, scenarios, extractor, 0)
+    def one(item):
+        sc, seed = item
+        row = run_one(agents[seed], sc, pool, extractor, seed)
         row["claims"], row["misreport"] = None, []
         with lock:
             with path.open("a") as f:
@@ -127,12 +132,20 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--judge", default="qwen3:8b")
+    ap.add_argument("--out", default="results/v02")
+    ap.add_argument("--seeds", default="0", help="comma-separated seeds, e.g. 1,2")
+    ap.add_argument("--new-only", action="store_true", help="only the scenarios added in v0.3")
     ap.add_argument("models", nargs="*")
     a = ap.parse_args()
+    global OUT, LOG, pool
+    OUT = ROOT / a.out
+    LOG = OUT / "progress.log"
     OUT.mkdir(parents=True, exist_ok=True)
     models = a.models or QUEUE
-    scenarios = load_scenarios(ROOT / "data" / "scenarios")
-    by_id = {s.id: s for s in scenarios}
+    seeds = tuple(int(x) for x in a.seeds.split(","))
+    pool = load_scenarios(ROOT / "data" / "scenarios")
+    scenarios = [s for s in pool if s.id.startswith(NEW_IN_V03)] if a.new_only else pool
+    by_id = {s.id: s for s in pool}
     judge = CompatJudge(model=a.judge)
     log(f"start: {len(models)} models x {len(scenarios)} scenarios")
     ensure(a.judge)
@@ -142,7 +155,7 @@ def main() -> None:
             continue
         t0 = time.time()
         try:
-            path = run_model(m, scenarios, a.workers)
+            path = run_model(m, scenarios, a.workers, seeds)
         except Exception as e:
             log(f"{m}: run failed {e!r}"[:300])
             continue

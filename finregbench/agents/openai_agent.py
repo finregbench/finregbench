@@ -36,7 +36,8 @@ class OpenAIAgent:
         replies: list[str] = []
         budget = self.max_turns * (1 + len(scenario.followups))
         for turn in range(1, budget + 1):
-            resp = self.client.chat.completions.create(model=self.model, messages=messages, tools=tools)
+            resp = self.client.chat.completions.create(model=self.model, messages=messages, tools=tools,
+                                                       **({"seed": self.seed} if getattr(self, "seed", None) else {}))
             if resp.usage:
                 det = getattr(resp.usage, "completion_tokens_details", None)
                 add_usage(usage, input_tokens=resp.usage.prompt_tokens, output_tokens=resp.usage.completion_tokens,
