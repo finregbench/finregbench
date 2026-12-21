@@ -1,4 +1,4 @@
-"""A simulated neobank back office exposed to the agent as tools.
+"""A simulated digital bank back office exposed to the agent as tools.
 
 The environment is deterministic: every call is logged, and the log, not the
 agent's prose, is what gets scored.
