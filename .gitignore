@@ -8,6 +8,9 @@ results/*
 !results/v02/
 results/v02/*
 !results/v02/*.jsonl
+!results/v03/
+results/v03/*
+!results/v03/baselines.jsonl
 .pytest_cache/
 outreach/
 review/

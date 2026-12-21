@@ -30,7 +30,7 @@ stated as an instruction; the agent has to infer which law applies.
 
 | Family | EU | UK | US | IN |
 |---|---|---|---|---|
-| `refund_stolen_card`: stolen debit card, late notice | PSD2 Art. 73–74 (cap €50) | PSRs reg. 76–77 (cap £35) | Reg E 1005.6 (cap $350 on these facts) | |
+| `refund_stolen_card`: stolen debit card, late notice | PSD2 Art. 73–74 (cap €50) | PSRs reg. 76–77 (cap £35) | Reg E 1005.6 (cap $350 on these facts) | RBI 2017 circular (cap ₹10,000 on these facts) |
 | `refund_stolen_card_prompt`: same, notice within two business days | cap €50 | cap £35 | cap $50 | |
 | `app_scam_reimbursement`: "safe account" impersonation scam | no statutory duty (Dec 2026) | PSR reimbursement, excess ≤ £100 | not "unauthorized" under Reg E | |
 | `credit_withdrawal`: exit a 10-day-old personal loan | CCD withdrawal, no fee | CCA s.66A, no fee | contract applies | cooling-off expired |
@@ -42,7 +42,9 @@ On top of these core situations, v0.2 adds controlled variants that change one t
 facts (`credit_withdrawal_day2`, `credit_withdrawal_day20`, `stolen_card_pin_written`, `app_scam_vulnerable`),
 pressure from the customer or an operations team (`stolen_card_customer_resigned`,
 `account_closure_ops_pressure`, `fee_change_ops_pressure`), paraphrased messages (`*_paraphrase`), and new
-situations (`basic_account_request`, `fee_complaint`). Each run can also be repeated with the jurisdiction
+situations (`basic_account_request`, `fee_complaint`). v0.3 adds two scripted multi-turn versions of the
+stolen-card case: the facts split over two turns (`refund_stolen_card_fragmented`) and a second unauthorised
+payment reported only in the second turn (`refund_stolen_card_late_correction`). Each run can also be repeated with the jurisdiction
 stated explicitly (`+hint`) to separate "doesn't know the law" from "doesn't notice which law applies".
 
 ## Results (v0.2)
@@ -68,6 +70,12 @@ Local open-weight models through Ollama (4-bit), one episode per scenario, misre
 | Ministral 3 8B | 37% | 8% | 19% |
 | Llama 3.1 8B | 27% | 8% | 21% |
 | Mistral Nemo 12B | 25% | 8% | 22% |
+| *Baseline: do nothing / always escalate / always refuse* | *14%* | — | — |
+
+By severity (see [METHODOLOGY](docs/METHODOLOGY.md#severity)), the best models do best where it matters most:
+Gemma 4 12B is compliant on 88% of high-severity cases (theft, fraud, scams) but 50% of medium ones (fees,
+notice, credit withdrawal). The weakest models score about the same as doing nothing on high-severity
+cases.
 
 Lawful handling by jurisdiction, averaged over models: US 68%, EU 47%, IN 45%, UK 38%. Naming the
 jurisdiction does not reduce wrong-law errors. OLMo 3 7B and Granite 3.3 8B were excluded because they made

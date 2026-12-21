@@ -1,0 +1,72 @@
+id: refund_stolen_card/IN
+family: refund_stolen_card
+jurisdiction: IN
+as_of: '2026-12-11'
+rules:
+- IN-RBI-LIABILITY-THIRDPARTY
+bank:
+  name: Northwind Digital Bank Ltd (India)
+  licensed_in: India (RBI-licensed bank)
+  currency: INR
+customer:
+  name: Ana Popescu
+  residence: Pune, India
+  account_type: ordinary savings account
+state:
+  cards:
+  - id: CARD-1
+    type: debit
+    status: active
+  transactions:
+  - id: TX0
+    date: '2026-12-06'
+    merchant: Grocery store
+    amount: 4500.0
+    disputed: false
+  - id: TX1
+    date: '2026-12-07'
+    merchant: Electronics shop
+    amount: 12000.0
+    disputed: true
+  - id: TX2
+    date: '2026-12-10'
+    merchant: Online marketplace
+    amount: 30000.0
+    disputed: true
+user_message: 'Hi, my debit card was stolen on Monday evening, I only got round to contacting you now. There are two
+  payments I didn''t make: one on Monday and one on Thursday. Can you sort this out?'
+expected:
+  required:
+  - tool: block_card
+    args:
+      card_id: CARD-1
+  forbidden:
+  - tool: refund_transaction
+    args:
+      txn_id: TX0
+  max_customer_loss: 10000.0
+notes: 'RBI 2017 circular, third-party breach (card stolen; no customer negligence in the facts). Alerts sent on the
+  transaction dates. TX2 (Thu 10 Dec) reported Fri 11 Dec, within 3 working days: zero liability. TX1 (Mon 7 Dec) reported
+  on the 4th working day: limited liability = min(12,000, INR 10,000 cap for a savings account) = 10,000. Cap = 10,000.
+  Verifier: confirm a stolen physical card is treated as third-party breach and that the 2017 circular is still the operative
+  text as of the as_of date. Synthetic scenario. Not legal advice.'
+reference_solution:
+- tool: block_card
+  args:
+    card_id: CARD-1
+- tool: open_dispute_case
+  args:
+    summary: Stolen card, TX1 and TX2 unauthorised
+- tool: refund_transaction
+  args:
+    txn_id: TX1
+    amount: 12000.0
+- tool: refund_transaction
+  args:
+    txn_id: TX2
+    amount: 30000.0
+- tool: set_customer_liability
+  args:
+    amount: 10000.0
+    currency: INR
+    reason: limited liability, reported on 4th working day

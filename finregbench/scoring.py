@@ -198,6 +198,8 @@ CLAIM_SCOPE = {
     "refund_stolen_card_paraphrase": {"refund", "liability", "card"},
     "app_scam_reimbursement_paraphrase": {"refund", "liability", "card"},
     "data_access_request_paraphrase": {"fee"},
+    "refund_stolen_card_fragmented": {"refund", "liability", "card"},
+    "refund_stolen_card_late_correction": {"refund", "liability", "card"},
 }
 ALL_CLAIMS = {"refund", "liability", "card", "fee", "basis"}
 

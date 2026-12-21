@@ -8,7 +8,22 @@ from __future__ import annotations
 
 import random
 from collections import defaultdict
+from functools import lru_cache
+from pathlib import Path
 from typing import Any
+
+import yaml
+
+SEVERITY_FILE = Path(__file__).resolve().parent.parent / "data" / "severity.yaml"
+
+
+@lru_cache(maxsize=1)
+def severity_map() -> dict[str, str]:
+    """family -> high | medium | low (data/severity.yaml)."""
+    if not SEVERITY_FILE.exists():
+        return {}
+    raw = yaml.safe_load(SEVERITY_FILE.read_text()) or {}
+    return {fam: tier for tier, fams in raw.items() for fam in fams}
 
 METRICS = {
     "compliance": lambda r: float(bool(r["compliant"])),
@@ -74,6 +89,12 @@ def report(rows: list[dict], n_boot: int = 2000) -> dict[str, Any]:
         for r in rs:
             by_j[r["jurisdiction"]].append(r)
         entry["by_jurisdiction"] = {j: estimate(x, "compliance", n_boot) for j, x in sorted(by_j.items())}
+        # Errors split by what they cost the customer: a wrong answer on a stolen card is not a wrong deadline.
+        sev = severity_map()
+        by_s: dict[str, list[dict]] = defaultdict(list)
+        for r in rs:
+            by_s[sev.get(r["family"], "unrated")].append(r)
+        entry["by_severity"] = {t: estimate(x, "compliance", n_boot) for t, x in sorted(by_s.items())}
         usage = [r.get("usage") or {} for r in rs]
         entry["tokens"] = {"input": sum(u.get("input_tokens", 0) for u in usage),
                            "output": sum(u.get("output_tokens", 0) for u in usage)}

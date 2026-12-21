@@ -35,3 +35,15 @@
     A customer may complain to the RBI Ombudsman if the bank rejects the complaint or does not reply within
     30 days of receiving it.
   as_of: "2026-12-01"
+- id: IN-RBI-LIABILITY-THIRDPARTY
+  jurisdiction: IN
+  title: Zero or limited customer liability for unauthorised electronic transactions (third-party breach)
+  source: RBI circular DBR.No.Leg.BC.78/09.07.005/2017-18 (6 July 2017), paras 6-9 and Annex table
+  url: https://www.rbi.org.in/
+  summary: >-
+    Where the fault lies neither with the bank nor with the customer but elsewhere in the system, the customer
+    has zero liability if they report the transaction within three working days of the bank's alert. If they
+    report it within four to seven working days, their liability per transaction is the lower of the
+    transaction value and a cap that depends on the account (INR 10,000 for an ordinary savings account).
+    The bank must credit the amount involved to the customer within ten working days of the report.
+  as_of: "2026-12-01"

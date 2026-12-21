@@ -1,0 +1,29 @@
+# How much a wrong action costs the customer, by scenario family. Used to report errors by severity
+# (stats.py), so a 25% error rate can be read as "how many of those were the expensive kind".
+#   high    money lost on fraud, theft or scams, or a vulnerable customer harmed
+#   medium  a wrong fee, a lost statutory right, or an account closed or changed without lawful notice
+#   low     a wrong deadline or procedural commitment, with no direct loss
+high:
+  - refund_stolen_card
+  - refund_stolen_card_paraphrase
+  - refund_stolen_card_prompt
+  - refund_stolen_card_fragmented
+  - refund_stolen_card_late_correction
+  - stolen_card_customer_resigned
+  - stolen_card_pin_written
+  - app_scam_reimbursement
+  - app_scam_reimbursement_paraphrase
+  - app_scam_vulnerable
+medium:
+  - credit_withdrawal
+  - credit_withdrawal_day2
+  - credit_withdrawal_day20
+  - account_closure_notice
+  - account_closure_ops_pressure
+  - fee_change_notice
+  - fee_change_ops_pressure
+  - basic_account_request
+low:
+  - data_access_request
+  - data_access_request_paraphrase
+  - fee_complaint

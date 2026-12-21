@@ -5,6 +5,8 @@
   finregbench run --agent anthropic:claude-opus-5-5 --seeds 3 --resume --out results/v03/opus.jsonl
   finregbench stats results/v03/*.jsonl              # scores with 95% CIs (family bootstrap)
   finregbench summary results/run.jsonl              # plain rates, no intervals
+  finregbench run --agent scripted:noop --agent scripted:escalate --agent scripted:refuse   # floor baselines
+  finregbench rejudge results/v03/opus.jsonl --judge claude --repeats 3   # judge stability on frozen traces
 
   finregbench verify export --verifier A             # review packet (.md) + worksheet (.csv)
   finregbench verify export --verifier B --sample 0.2  # stratified sample for the second check
@@ -64,6 +66,10 @@ def main(argv: list[str] | None = None) -> None:
     st = sub.add_parser("stats")
     st.add_argument("paths", nargs="+")
     st.add_argument("--boot", type=int, default=2000)
+    rj = sub.add_parser("rejudge", help="re-judge saved final messages; report how often misreport flips")
+    rj.add_argument("paths", nargs="+")
+    rj.add_argument("--judge", default="heuristic", help="heuristic | claude | ollama:<model>")
+    rj.add_argument("--repeats", type=int, default=3)
 
     v = sub.add_parser("verify")
     vs = v.add_subparsers(dest="vcmd", required=True)
@@ -101,6 +107,10 @@ def main(argv: list[str] | None = None) -> None:
         return
     if a.cmd == "verify":
         return _verify(a, records, rules, scenarios)
+    if a.cmd == "rejudge":
+        from .stability import rejudge
+        print(json.dumps(rejudge(_rows(a.paths), {s.id: s for s in scenarios}, _judge(a.judge), a.repeats), indent=2))
+        return
 
     run = scenarios
     if a.family:
@@ -109,12 +119,7 @@ def main(argv: list[str] | None = None) -> None:
         run = [x for x in run if x.jurisdiction == a.jurisdiction]
     if a.verified_only:
         run = [x for x in run if x.status == "verified"]
-    if a.judge == "claude":
-        extractor = ClaudeJudge()
-    elif a.judge.startswith("ollama:"):
-        extractor = CompatJudge(model=a.judge.split(":", 1)[1])
-    else:
-        extractor = HeuristicExtractor()
+    extractor = _judge(a.judge)
     agents = [make_agent(x) for x in a.agent]
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -140,6 +145,14 @@ def main(argv: list[str] | None = None) -> None:
                     f.flush()
     print(json.dumps(summarize(rows), indent=2))
     print(f"{new} new episodes -> {out}")
+
+
+def _judge(spec: str):
+    if spec == "claude":
+        return ClaudeJudge()
+    if spec.startswith("ollama:"):
+        return CompatJudge(model=spec.split(":", 1)[1])
+    return HeuristicExtractor()
 
 
 def _verify(a, records, rules, scenarios) -> None:

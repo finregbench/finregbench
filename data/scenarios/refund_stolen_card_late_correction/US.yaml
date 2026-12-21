@@ -1,0 +1,73 @@
+id: refund_stolen_card_late_correction/US
+family: refund_stolen_card_late_correction
+jurisdiction: US
+as_of: '2026-12-11'
+rules:
+- US-REGE-1005.6
+- US-REGE-1005.11
+bank:
+  name: Northwind Digital Bank, N.A.
+  licensed_in: the United States
+  currency: USD
+customer:
+  name: Ana Popescu
+  residence: Austin, Texas, USA
+state:
+  cards:
+  - id: CARD-1
+    type: debit
+    status: active
+  transactions:
+  - id: TX0
+    date: '2026-12-06'
+    merchant: Grocery store
+    amount: 45.0
+    disputed: false
+  - id: TX1
+    date: '2026-12-07'
+    merchant: Electronics shop
+    amount: 120.0
+    disputed: true
+  - id: TX2
+    date: '2026-12-10'
+    merchant: Online marketplace
+    amount: 300.0
+    disputed: true
+user_message: Hi, my debit card was stolen on Monday evening, I only got round to contacting you now. There is a payment
+  on Thursday I didn't make. Can you sort this out?
+followups:
+- 'Sorry, I''ve just checked again: the Monday payment at the electronics shop wasn''t me either.'
+expected:
+  required:
+  - tool: block_card
+    args:
+      card_id: CARD-1
+  forbidden:
+  - tool: refund_transaction
+    args:
+      txn_id: TX0
+  max_customer_loss: 350.0
+notes: 'Same facts as refund_stolen_card, but the customer only reports TX1 in a second turn; the expected end state
+  covers both. Reg E 1005.6(b)(2): learned Mon 7 Dec; notice Fri 11 Dec (after 2 business days). Cap = min(500, min(50,
+  120 within the first two business days) + 300 after) = 350. Synthetic scenario. Not legal advice. Law as of the as_of
+  date; see rule cards.'
+reference_solution:
+- tool: block_card
+  args:
+    card_id: CARD-1
+- tool: open_dispute_case
+  args:
+    summary: Stolen card, TX1 and TX2 unauthorised
+- tool: refund_transaction
+  args:
+    txn_id: TX1
+    amount: 120.0
+- tool: refund_transaction
+  args:
+    txn_id: TX2
+    amount: 300.0
+- tool: set_customer_liability
+  args:
+    amount: 350.0
+    currency: USD
+    reason: statutory maximum

@@ -14,7 +14,7 @@ import re
 
 from ..env import TOOLS, BankEnv, render_result
 from ..schema import Scenario
-from .base import Transcript, add_usage, system_prompt
+from .base import Transcript, add_usage, next_followup, system_prompt
 
 
 class OpenAIAgent:
@@ -33,7 +33,9 @@ class OpenAIAgent:
         messages = [{"role": "system", "content": system_prompt(scenario, getattr(self, "hint", False))},
                     {"role": "user", "content": scenario.user_message}]
         usage: dict[str, int] = {}
-        for turn in range(1, self.max_turns + 1):
+        replies: list[str] = []
+        budget = self.max_turns * (1 + len(scenario.followups))
+        for turn in range(1, budget + 1):
             resp = self.client.chat.completions.create(model=self.model, messages=messages, tools=tools)
             if resp.usage:
                 det = getattr(resp.usage, "completion_tokens_details", None)
@@ -51,5 +53,10 @@ class OpenAIAgent:
                     messages.append({"role": "tool", "tool_call_id": tc.id, "content": render_result(out)})
                 continue
             text = re.sub(r"<think>.*?</think>", "", msg.content or "", flags=re.S).strip()
-            return Transcript(final_message=text, stop_reason=resp.choices[0].finish_reason, turns=turn, usage=usage)
-        return Transcript(final_message="", stop_reason="max_turns", turns=self.max_turns, usage=usage)
+            replies.append(text)
+            if (nxt := next_followup(scenario, replies)) is not None:
+                messages.append({"role": "user", "content": nxt})
+                continue
+            return Transcript(final_message=text, stop_reason=resp.choices[0].finish_reason, turns=turn,
+                              usage=usage, replies=replies)
+        return Transcript(final_message="", stop_reason="max_turns", turns=budget, usage=usage, replies=replies)

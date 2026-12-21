@@ -45,6 +45,7 @@ def run_one(agent: Agent, scenario: Scenario, pool: list[Scenario], extractor: C
         "turns": tr.turns,
         "error": err,
         "final_message": tr.final_message,
+        "replies": tr.replies,
         "actions": env.log_json(),
         "seconds": round(time.time() - t0, 2),
         "usage": tr.usage,

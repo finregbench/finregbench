@@ -71,6 +71,9 @@ class Scenario:
     user_message: str
     expected: Expected
     notes: str = ""
+    # Scripted follow-up messages from the customer, sent in order after each final reply.
+    # Used for fragmented requests (facts spread over turns) and late corrections.
+    followups: list[str] = field(default_factory=list)
     hash: str = ""          # content hash; verification records are tied to it
     status: str = "draft"   # draft | verified | needs_fix | rejected, from verification records
     # One known-compliant action sequence; used by the scripted agent and tests,
