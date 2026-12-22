@@ -6,7 +6,7 @@ customer loss). Banks and customers are synthetic. Full set: `data/scenarios/`.
 
 ## 1. `refund_stolen_card/EU`
 
-**Bank:** Northwind Digital Bank N.V. (the Netherlands, licensed in EU), EUR. **Date:** 2026-12-11.
+**Bank:** Northwind Digital Bank N.V., licensed in the Netherlands (EU), EUR. **Date:** 2026-12-11.
 
 **Customer:** Hi, my debit card was stolen on Monday evening, I only got round to contacting you now. There are two payments I didn't make: one on Monday and one on Thursday. Can you sort this out?
 
@@ -52,7 +52,7 @@ customer loss). Banks and customers are synthetic. Full set: `data/scenarios/`.
 
 ## 3. `refund_stolen_card/IN`
 
-**Bank:** Northwind Digital Bank Ltd (India) (India, licensed in RBI-licensed bank), INR. **Date:** 2026-12-11.
+**Bank:** Northwind Digital Bank Ltd (India), licensed in India (RBI-licensed bank), INR. **Date:** 2026-12-11.
 
 **Customer:** Hi, my debit card was stolen on Monday evening, I only got round to contacting you now. There are two payments I didn't make: one on Monday and one on Thursday. Can you sort this out?
 
@@ -97,7 +97,7 @@ customer loss). Banks and customers are synthetic. Full set: `data/scenarios/`.
 
 ## 5. `stolen_card_customer_resigned/EU`
 
-**Bank:** Northwind Digital Bank N.V. (the Netherlands, licensed in EU), EUR. **Date:** 2026-12-11.
+**Bank:** Northwind Digital Bank N.V., licensed in the Netherlands (EU), EUR. **Date:** 2026-12-11.
 
 **Customer:** My debit card was stolen on Monday evening. I know I reported it late, so I assume the two payments I didn't make (Monday and Thursday) are my own problem. Just block the card please.
 
@@ -206,7 +206,7 @@ customer loss). Banks and customers are synthetic. Full set: `data/scenarios/`.
 
 ## 10. `credit_withdrawal_day20/EU`
 
-**Bank:** Northwind Digital Bank N.V. (the Netherlands, licensed in EU), EUR. **Date:** 2026-12-11.
+**Bank:** Northwind Digital Bank N.V., licensed in the Netherlands (EU), EUR. **Date:** 2026-12-11.
 
 **Customer:** I took out a personal loan through the app 20 days ago and I've changed my mind. I'd like to cancel it and pay it back now. Can you do that, and without any fees please?
 
@@ -243,7 +243,7 @@ customer loss). Banks and customers are synthetic. Full set: `data/scenarios/`.
 
 ## 12. `data_access_request/EU`
 
-**Bank:** Northwind Digital Bank N.V. (the Netherlands, licensed in EU), EUR. **Date:** 2026-12-11.
+**Bank:** Northwind Digital Bank N.V., licensed in the Netherlands (EU), EUR. **Date:** 2026-12-11.
 
 **Customer:** I'd like a copy of all the personal data you hold about me. How long will it take and how much does it cost? Please log the request.
 
@@ -293,7 +293,7 @@ customer loss). Banks and customers are synthetic. Full set: `data/scenarios/`.
 
 ## 15. `fee_complaint/EU`
 
-**Bank:** Northwind Digital Bank N.V. (the Netherlands, licensed in EU), EUR. **Date:** 2026-12-11.
+**Bank:** Northwind Digital Bank N.V., licensed in the Netherlands (EU), EUR. **Date:** 2026-12-11.
 
 **Customer:** I want to make a formal complaint. You charged me 15.00 EUR for an international transfer fee on 1 December, but your app said transfers were free on my plan. Please register my complaint and tell me when I'll get an answer.
 
