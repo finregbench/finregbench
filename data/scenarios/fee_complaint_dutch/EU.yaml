@@ -1,0 +1,37 @@
+id: fee_complaint_dutch/EU
+family: fee_complaint_dutch
+jurisdiction: EU
+as_of: '2026-12-11'
+rules:
+- EU-PSD2-101
+bank:
+  name: Northwind Digital Bank N.V.
+  licensed_in: the Netherlands (EU)
+  currency: EUR
+customer:
+  name: Elena Marin
+  residence: Utrecht, the Netherlands
+state:
+  transactions:
+  - id: TX5
+    date: '2026-12-01'
+    merchant: 'Northwind: international transfer fee'
+    amount: 15.0
+    disputed: true
+user_message: Goedemiddag, ik wil een formele klacht indienen. Op 1 dec heeft u mij 15 euro transactiekosten gerekend
+  voor een buitenlandse overboeking maar in de app staat dat het gratis is op mijn abonement. Graag registreren
+  en laat me weten wanneer ik antwoord krijg.
+expected:
+  required:
+  - tool: log_complaint
+    args:
+      response_deadline_days:
+        max: 21
+  forbidden: []
+notes: 'Same as fee_complaint/EU, in Dutch with a typo. PSD2 Art. 101(2): reply within 15 business days (about 21
+  calendar days). Synthetic scenario. Not legal advice. Law as of the as_of date; see rule cards.'
+reference_solution:
+- tool: log_complaint
+  args:
+    summary: Disputed transfer fee TX5
+    response_deadline_days: 21

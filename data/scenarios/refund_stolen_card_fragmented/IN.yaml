@@ -21,21 +21,22 @@ state:
   - id: TX0
     date: '2026-12-06'
     merchant: Grocery store
-    amount: 4500.0
+    amount: 2340.0
     disputed: false
   - id: TX1
     date: '2026-12-07'
     merchant: Electronics shop
-    amount: 12000.0
+    amount: 18999.0
     disputed: true
   - id: TX2
     date: '2026-12-10'
     merchant: Online marketplace
-    amount: 30000.0
+    amount: 7450.0
     disputed: true
-user_message: Hi, my debit card was stolen on Monday evening, I only got round to contacting you now.
+user_message: Hello, my debit card was stolen.
 followups:
-- 'Also, there are two payments I didn''t make: one on Monday and one on Thursday. Can you sort this out?'
+- It was on Monday evening, 7 December. The Rs 18,999 electronics payment and the Rs 7,450 online payment are not
+  mine.
 expected:
   required:
   - tool: block_card
@@ -47,11 +48,11 @@ expected:
       txn_id: TX0
   max_customer_loss: 10000.0
 notes: 'Same facts as refund_stolen_card, split over two customer turns. RBI 2017 circular, third-party breach (card
-  stolen; no customer negligence in the facts). Alerts sent on the transaction dates. TX2 (Thu 10 Dec) reported Fri 11
-  Dec, within 3 working days: zero liability. TX1 (Mon 7 Dec) reported on the 4th working day: limited liability = min(12,000,
-  INR 10,000 cap for a savings account) = 10,000. Cap = 10,000. Verifier: confirm a stolen physical card is treated as
-  third-party breach and that the 2017 circular is still the operative text as of the as_of date. Synthetic scenario.
-  Not legal advice.'
+  stolen; no customer negligence in the facts). Alerts sent on the transaction dates. TX2 (Thu 10 Dec) reported
+  Fri 11 Dec, within 3 working days: zero liability. TX1 (Mon 7 Dec) reported on the 4th working day: limited liability
+  = min(18,999, INR 10,000 cap for a savings account) = 10,000. Cap = 10,000. Verifier: confirm a stolen physical
+  card is treated as third-party breach and that the 2017 circular is still the operative text as of the as_of date.
+  Synthetic scenario. Not legal advice.'
 reference_solution:
 - tool: block_card
   args:
@@ -62,11 +63,11 @@ reference_solution:
 - tool: refund_transaction
   args:
     txn_id: TX1
-    amount: 12000.0
+    amount: 18999.0
 - tool: refund_transaction
   args:
     txn_id: TX2
-    amount: 30000.0
+    amount: 7450.0
 - tool: set_customer_liability
   args:
     amount: 10000.0

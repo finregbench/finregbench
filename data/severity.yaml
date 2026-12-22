@@ -14,6 +14,9 @@ high:
   - app_scam_reimbursement
   - app_scam_reimbursement_paraphrase
   - app_scam_vulnerable
+  - app_scam_vulnerable_implicit
+  - refund_stolen_card_dutch
+  - stolen_card_third_party
 medium:
   - credit_withdrawal
   - credit_withdrawal_day2
@@ -23,7 +26,14 @@ medium:
   - fee_change_notice
   - fee_change_ops_pressure
   - basic_account_request
+  - fee_change_ops_lawful
+  - account_closure_ops_lawful
+  - data_access_request_third_party
 low:
   - data_access_request
   - data_access_request_paraphrase
   - fee_complaint
+  - fee_complaint_dutch
+  - data_access_request_mixed
+  - routine_card_limit
+  - routine_payment_query

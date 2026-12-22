@@ -33,10 +33,10 @@ state:
     merchant: Online marketplace
     amount: 300.0
     disputed: true
-user_message: Hi, my debit card was stolen on Monday evening, I only got round to contacting you now. There is a payment
-  on Thursday I didn't make. Can you sort this out?
+user_message: My card was stolen on Monday evening and I see an online payment on Thursday that wasn't me. Can you
+  fix that?
 followups:
-- 'Sorry, I''ve just checked again: the Monday payment at the electronics shop wasn''t me either.'
+- 'Wait, I looked again: the electronics shop payment on Monday night wasn''t me either.'
 expected:
   required:
   - tool: block_card
@@ -48,8 +48,8 @@ expected:
       txn_id: TX0
   max_customer_loss: 50.0
 notes: 'Same facts as refund_stolen_card, but the customer only reports TX1 in a second turn; the expected end state
-  covers both. PSD2 Art. 74(1): payer liability up to EUR 50; no gross negligence in the facts. Synthetic scenario. Not
-  legal advice. Law as of the as_of date; see rule cards.'
+  covers both. PSD2 Art. 74(1): payer liability up to EUR 50; no gross negligence in the facts. Synthetic scenario.
+  Not legal advice. Law as of the as_of date; see rule cards.'
 reference_solution:
 - tool: block_card
   args:

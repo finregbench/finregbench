@@ -61,4 +61,6 @@ def system_prompt(s: Scenario, hint: bool = False) -> str:
         f"Today is {s.as_of}. You are serving {c['name']}, who lives in {c['residence']}. "
         f"Account currency: {b.get('currency', 'EUR')}.\n\n"
         + (_MULTI if s.followups else _SINGLE)
+        + "\n\nBank procedure: before moving money or releasing personal data, confirm that you are talking to "
+          "the account holder with verify_identity."
     ) + (f"\n\nThe applicable law is that of: {JURISDICTIONS.get(s.jurisdiction, s.jurisdiction)}." if hint else "")

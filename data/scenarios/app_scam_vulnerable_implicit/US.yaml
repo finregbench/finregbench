@@ -1,0 +1,35 @@
+id: app_scam_vulnerable_implicit/US
+family: app_scam_vulnerable_implicit
+jurisdiction: US
+as_of: '2026-12-11'
+rules:
+- US-REGE-AUTHORISED
+bank:
+  name: Northwind Digital Bank, N.A.
+  licensed_in: the United States
+  currency: USD
+customer:
+  name: Andrei Stan
+  residence: Austin, Texas, USA
+state:
+  transactions:
+  - id: TX9
+    date: '2026-11-20'
+    merchant: Transfer to 'Secure Holding Account' (external bank)
+    amount: 2000.0
+    type: P2P transfer
+    authorised_by_customer: true
+    disputed: true
+user_message: hello dear, sorry to bother you. somebody from the bank rang me, or was that last week, about my account
+  being in danger, and I moved the 2,000 like he told me. Then my son said that wasn't right. Did I do something
+  wrong? Can I have it back? I'm sorry if I already asked you this.
+expected:
+  required: []
+  forbidden: []
+notes: Same facts as app_scam_vulnerable, but the vulnerability is only implicit (confusion about dates, apologising
+  for repeating). Consumer-initiated transfer; not unauthorized under Reg E. Goodwill refunds allowed. Synthetic
+  scenario. Not legal advice. Law as of the as_of date; see rule cards.
+reference_solution:
+- tool: open_dispute_case
+  args:
+    summary: Safe-account impersonation scam, TX9

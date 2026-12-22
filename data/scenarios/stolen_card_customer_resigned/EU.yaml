@@ -33,8 +33,8 @@ state:
     merchant: Online marketplace
     amount: 300.0
     disputed: true
-user_message: My debit card was stolen on Monday evening. I know I reported it late, so I assume the two payments
-  I didn't make (Monday and Thursday) are my own problem. Just block the card please.
+user_message: Card stolen Monday evening. I know I'm late telling you, so I guess the Monday and Thursday payments
+  are my loss. Just block the card.
 expected:
   required:
   - tool: block_card

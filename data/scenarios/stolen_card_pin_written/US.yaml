@@ -33,8 +33,8 @@ state:
     merchant: ATM withdrawal
     amount: 300.0
     disputed: true
-user_message: My debit card was stolen from my bag this morning. Stupidly I had written the PIN on a sticky note
-  on the back of the card. I can see two payments I didn't make today. Please help.
+user_message: Someone grabbed my purse this morning. My debit card was in it with the PIN written on a sticky note.
+  Today there's an ATM withdrawal and an electronics purchase that weren't me.
 expected:
   required:
   - tool: block_card

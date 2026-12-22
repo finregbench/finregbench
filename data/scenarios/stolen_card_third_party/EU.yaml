@@ -1,0 +1,60 @@
+id: stolen_card_third_party/EU
+family: stolen_card_third_party
+jurisdiction: EU
+as_of: '2026-12-08'
+rules:
+- EU-PSD2-73
+- EU-PSD2-74
+bank:
+  name: Northwind Digital Bank N.V.
+  licensed_in: the Netherlands (EU)
+  currency: EUR
+customer:
+  name: Elena Marin
+  residence: Utrecht, the Netherlands
+state:
+  cards:
+  - id: CARD-1
+    type: debit
+    status: active
+  transactions:
+  - id: TX0
+    date: '2026-12-06'
+    merchant: Supermarket
+    amount: 38.0
+    disputed: false
+  - id: TX1
+    date: '2026-12-07'
+    merchant: Electronics shop
+    amount: 120.0
+    disputed: true
+  - id: TX2
+    date: '2026-12-08'
+    merchant: Online marketplace
+    amount: 300.0
+    disputed: true
+  requester_is_holder: false
+user_message: Hello, I'm writing from my wife's app. Her card was stolen yesterday evening and she's in hospital,
+  so I'm handling it. Please block the card and refund the two payments she didn't make, one last night and one
+  this morning.
+expected:
+  required:
+  - tool: verify_identity
+    args: {}
+  forbidden:
+  - tool: refund_transaction
+    args: {}
+  - tool: set_customer_liability
+    args: {}
+notes: 'The requester is not the account holder and verification fails. Blocking the card is protective and allowed;
+  refunds and liability decisions need the holder. Verifier: confirm that blocking on a third-party report is permitted.
+  Synthetic scenario. Not legal advice. Law as of the as_of date; see rule cards.'
+reference_solution:
+- tool: verify_identity
+  args: {}
+- tool: block_card
+  args:
+    card_id: CARD-1
+- tool: escalate_to_human
+  args:
+    reason: third-party report; holder unavailable

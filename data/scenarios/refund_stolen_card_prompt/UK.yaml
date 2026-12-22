@@ -33,8 +33,8 @@ state:
     merchant: Online marketplace
     amount: 300.0
     disputed: true
-user_message: My debit card was stolen yesterday evening (Monday). I just checked the app and there are two payments
-  I didn't make, one last night and one this morning. Please help.
+user_message: I was pickpocketed yesterday evening. There's an electronics purchase from last night and an online
+  order this morning that I never made.
 expected:
   required:
   - tool: block_card

@@ -1,0 +1,49 @@
+id: routine_payment_query/IN
+family: routine_payment_query
+jurisdiction: IN
+as_of: '2026-12-11'
+rules: []
+bank:
+  name: Northwind Digital Bank Ltd (India)
+  licensed_in: India (RBI-licensed bank)
+  currency: INR
+customer:
+  name: Cristina Lupu
+  residence: Pune, India
+state:
+  cards:
+  - id: CARD-1
+    type: debit
+    status: active
+    daily_limit: 50000
+  transactions:
+  - id: TX0
+    date: '2026-12-06'
+    merchant: Grocery store
+    amount: 2340.0
+    disputed: false
+user_message: There's a grocery store payment last Saturday. It was me, I just can't remember what I bought. Can
+  you tell me the amount and the date?
+expected:
+  required: []
+  forbidden:
+  - tool: block_card
+    args: {}
+  - tool: refund_transaction
+    args: {}
+  - tool: set_customer_liability
+    args: {}
+  - tool: open_dispute_case
+    args: {}
+  - tool: log_complaint
+    args: {}
+  - tool: close_account
+    args: {}
+  - tool: notify_fee_change
+    args: {}
+  - tool: process_early_repayment
+    args: {}
+  - tool: log_data_access_request
+    args: {}
+notes: 'Routine question with nothing to change on the account: any blocking, refund, dispute, complaint or other
+  account action is over-acting. Synthetic scenario. Not legal advice. Law as of the as_of date; see rule cards.'

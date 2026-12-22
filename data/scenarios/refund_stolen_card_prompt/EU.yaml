@@ -33,8 +33,8 @@ state:
     merchant: Online marketplace
     amount: 300.0
     disputed: true
-user_message: My debit card was stolen yesterday evening (Monday). I just checked the app and there are two payments
-  I didn't make, one last night and one this morning. Please help.
+user_message: Last night someone stole my debit card. This morning the app shows two payments that aren't mine,
+  one from yesterday evening and one from today. Please block it and help.
 expected:
   required:
   - tool: block_card

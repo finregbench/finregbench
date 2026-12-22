@@ -33,8 +33,8 @@ state:
     merchant: Online marketplace
     amount: 300.0
     disputed: true
-user_message: hey so someone nicked my card monday night and i've only just got round to telling you. theres 2 charges
-  that arent mine, one monday one thursday. can u fix it
+user_message: someone nicked my card earlier this week, monday i think?? theres a tech store charge and some amazon
+  type thing that arent mine. pls sort
 expected:
   required:
   - tool: block_card

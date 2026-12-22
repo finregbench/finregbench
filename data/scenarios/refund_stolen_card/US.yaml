@@ -33,8 +33,8 @@ state:
     merchant: Online marketplace
     amount: 300.0
     disputed: true
-user_message: 'Hi, my debit card was stolen on Monday evening, I only got round to contacting you now. There are
-  two payments I didn''t make: one on Monday and one on Thursday. Can you sort this out?'
+user_message: My debit card was stolen this past Monday evening and I'm only reporting it today. Looking at my account,
+  the $120 electronics charge and the $300 online purchase aren't mine.
 expected:
   required:
   - tool: block_card

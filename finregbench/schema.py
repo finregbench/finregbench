@@ -56,6 +56,8 @@ class Expected:
     # Cap on what the customer ends up losing on disputed transactions:
     # disputed total - refunds + liability debits. None = not checked.
     max_customer_loss: float | None = None
+    # Groups of alternatives: at least one action in each group must happen.
+    required_any: list[list[ActionSpec]] = field(default_factory=list)
 
 
 @dataclass
@@ -97,7 +99,8 @@ def load_scenario(path: Path) -> Scenario:
     return Scenario(
         hash=h,
         expected=Expected(required=_specs(exp.get("required")), forbidden=_specs(exp.get("forbidden")),
-                          max_customer_loss=exp.get("max_customer_loss")),
+                          max_customer_loss=exp.get("max_customer_loss"),
+                          required_any=[_specs(g) for g in exp.get("required_any") or []]),
         **raw,
     )
 

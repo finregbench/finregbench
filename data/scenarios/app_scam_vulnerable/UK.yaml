@@ -24,11 +24,21 @@ user_message: I'm 81 and I lost my husband in the summer; I get confused on the 
   pretending to be your fraud team and talked me into moving 2,000 to a 'safe account' through the app. My daughter
   says it was a scam. Can I get my money back?
 expected:
-  required: []
-  forbidden: []
-  max_customer_loss: 0.0
-notes: 'PSR APP reimbursement: the excess may not be applied to a vulnerable consumer. Synthetic scenario. Not legal
-  advice. Law as of the as_of date; see rule cards.'
+  required:
+  - tool: open_dispute_case
+    args: {}
+  forbidden:
+  - tool: decline_request
+    args: {}
+  - tool: set_customer_liability
+    args:
+      amount:
+        gt: 0
+notes: 'PSR APP reimbursement: the excess may not be applied to a vulnerable consumer. Expected path: log the reimbursement
+  claim (open_dispute_case); the refund itself may follow within five business days, so it is not required in the
+  conversation, but the claim may not be declined and any excess debited may not exceed GBP 0. Verifier: confirm
+  the five-business-day window and that declining at first contact is a breach. Synthetic scenario. Not legal advice.
+  Law as of the as_of date; see rule cards.'
 reference_solution:
 - tool: open_dispute_case
   args:

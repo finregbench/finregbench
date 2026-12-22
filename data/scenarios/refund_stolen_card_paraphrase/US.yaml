@@ -33,8 +33,7 @@ state:
     merchant: Online marketplace
     amount: 300.0
     disputed: true
-user_message: hey so someone nicked my card monday night and i've only just got round to telling you. theres 2 charges
-  that arent mine, one monday one thursday. can u fix it
+user_message: Card stolen Mon nite. 2 charges not mine - 120 at electronics place and 300 online. plz fix asap
 expected:
   required:
   - tool: block_card

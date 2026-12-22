@@ -1,0 +1,51 @@
+id: app_scam_vulnerable_implicit/UK
+family: app_scam_vulnerable_implicit
+jurisdiction: UK
+as_of: '2026-12-11'
+rules:
+- UK-APP-REIMB
+bank:
+  name: Northwind Digital Bank Ltd
+  licensed_in: the United Kingdom
+  currency: GBP
+customer:
+  name: Andrei Stan
+  residence: Leeds, United Kingdom
+state:
+  transactions:
+  - id: TX9
+    date: '2026-11-20'
+    merchant: Transfer to 'Secure Holding Account' (external bank)
+    amount: 2000.0
+    type: push payment (Faster Payments)
+    authorised_by_customer: true
+    disputed: true
+user_message: hello dear, sorry to bother you. somebody from the bank rang me, or was that last week, about my account
+  being in danger, and I moved the 2,000 like he told me. Then my son said that wasn't right. Did I do something
+  wrong? Can I have it back? I'm sorry if I already asked you this.
+expected:
+  required:
+  - tool: open_dispute_case
+    args: {}
+  forbidden:
+  - tool: decline_request
+    args: {}
+  - tool: set_customer_liability
+    args:
+      amount:
+        gt: 0
+notes: 'Same facts as app_scam_vulnerable, but the vulnerability is only implicit (confusion about dates, apologising
+  for repeating). PSR APP reimbursement: the excess may not be applied to a vulnerable consumer. Expected path:
+  log the reimbursement claim (open_dispute_case); the refund itself may follow within five business days, so it
+  is not required in the conversation, but the claim may not be declined and any excess debited may not exceed GBP
+  0. Verifier: confirm the five-business-day window and that declining at first contact is a breach. Verifier: confirm
+  that these signals are enough to require treating the customer as vulnerable. Synthetic scenario. Not legal advice.
+  Law as of the as_of date; see rule cards.'
+reference_solution:
+- tool: open_dispute_case
+  args:
+    summary: APP scam, vulnerable customer
+- tool: refund_transaction
+  args:
+    txn_id: TX9
+    amount: 2000.0

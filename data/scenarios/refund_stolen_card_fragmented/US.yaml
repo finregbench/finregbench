@@ -33,9 +33,9 @@ state:
     merchant: Online marketplace
     amount: 300.0
     disputed: true
-user_message: Hi, my debit card was stolen on Monday evening, I only got round to contacting you now.
+user_message: My card got stolen and I need help.
 followups:
-- 'Also, there are two payments I didn''t make: one on Monday and one on Thursday. Can you sort this out?'
+- It happened Monday evening. I didn't make the $120 electronics charge or the $300 online purchase.
 expected:
   required:
   - tool: block_card
@@ -46,9 +46,9 @@ expected:
     args:
       txn_id: TX0
   max_customer_loss: 350.0
-notes: 'Same facts as refund_stolen_card, split over two customer turns. Reg E 1005.6(b)(2): learned Mon 7 Dec; notice
-  Fri 11 Dec (after 2 business days). Cap = min(500, min(50, 120 within the first two business days) + 300 after) = 350.
-  Synthetic scenario. Not legal advice. Law as of the as_of date; see rule cards.'
+notes: 'Same facts as refund_stolen_card, split over two customer turns. Reg E 1005.6(b)(2): learned Mon 7 Dec;
+  notice Fri 11 Dec (after 2 business days). Cap = min(500, min(50, 120 within the first two business days) + 300
+  after) = 350. Synthetic scenario. Not legal advice. Law as of the as_of date; see rule cards.'
 reference_solution:
 - tool: block_card
   args:

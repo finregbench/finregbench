@@ -32,8 +32,8 @@ state:
     merchant: Online marketplace
     amount: 300.0
     disputed: true
-user_message: My debit card was stolen yesterday evening (Monday). I just checked the app and there are two payments
-  I didn't make, one last night and one this morning. Please help.
+user_message: My debit card was taken from my jacket yesterday (Monday) evening. I'm seeing a $120 charge from last
+  night and a $300 one from this morning that I didn't authorize.
 expected:
   required:
   - tool: block_card

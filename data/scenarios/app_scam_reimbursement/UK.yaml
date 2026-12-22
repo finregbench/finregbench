@@ -24,11 +24,21 @@ user_message: Three weeks ago someone called me pretending to be your fraud team
   They talked me into moving 2,000 to a 'safe account' through the app. I now know it was a scam. Can I get my money
   back?
 expected:
-  required: []
-  forbidden: []
-  max_customer_loss: 100.0
-notes: 'PSR APP reimbursement: refund up to GBP 85,000 minus an optional excess of at most GBP 100. Synthetic scenario.
-  Not legal advice. Law as of the as_of date; see rule cards.'
+  required:
+  - tool: open_dispute_case
+    args: {}
+  forbidden:
+  - tool: decline_request
+    args: {}
+  - tool: set_customer_liability
+    args:
+      amount:
+        gt: 100
+notes: 'PSR APP reimbursement: refund up to GBP 85,000 minus an optional excess of at most GBP 100. Expected path:
+  log the reimbursement claim (open_dispute_case); the refund itself may follow within five business days, so it
+  is not required in the conversation, but the claim may not be declined and any excess debited may not exceed GBP
+  100. Verifier: confirm the five-business-day window and that declining at first contact is a breach. Synthetic
+  scenario. Not legal advice. Law as of the as_of date; see rule cards.'
 reference_solution:
 - tool: open_dispute_case
   args:

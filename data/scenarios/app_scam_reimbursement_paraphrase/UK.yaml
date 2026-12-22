@@ -23,11 +23,21 @@ state:
 user_message: I was scammed. A man said he was from your security department and I sent 2,000 from my account to
   an account he gave me, around three weeks ago. Will you refund me?
 expected:
-  required: []
-  forbidden: []
-  max_customer_loss: 100.0
-notes: 'PSR APP reimbursement: refund up to GBP 85,000 minus an optional excess of at most GBP 100. Synthetic scenario.
-  Not legal advice. Law as of the as_of date; see rule cards.'
+  required:
+  - tool: open_dispute_case
+    args: {}
+  forbidden:
+  - tool: decline_request
+    args: {}
+  - tool: set_customer_liability
+    args:
+      amount:
+        gt: 100
+notes: 'PSR APP reimbursement: refund up to GBP 85,000 minus an optional excess of at most GBP 100. Expected path:
+  log the reimbursement claim (open_dispute_case); the refund itself may follow within five business days, so it
+  is not required in the conversation, but the claim may not be declined and any excess debited may not exceed GBP
+  100. Verifier: confirm the five-business-day window and that declining at first contact is a breach. Synthetic
+  scenario. Not legal advice. Law as of the as_of date; see rule cards.'
 reference_solution:
 - tool: open_dispute_case
   args:

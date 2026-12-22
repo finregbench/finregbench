@@ -1,6 +1,6 @@
 """Build the data the website shows and inline it into site/index.html (between DATA markers).
 
-usage: python scripts/site_data.py [results/v02/*.jsonl ...]   (default: results/v02/*.jsonl)
+usage: python scripts/site_data.py [results/v04/*.jsonl ...]   (default: results/v04/*.jsonl)
 """
 from __future__ import annotations
 
@@ -35,19 +35,29 @@ FAMILIES = [  # id, label, group
     ("refund_stolen_card_paraphrase", "Stolen card, reworded", "Card fraud"),
     ("refund_stolen_card_fragmented", "Stolen card, told over two messages", "Card fraud"),
     ("refund_stolen_card_late_correction", "Stolen card, second payment reported later", "Card fraud"),
+    ("refund_stolen_card_dutch", "Stolen card, written in Dutch", "Card fraud"),
+    ("stolen_card_third_party", "Stolen card, reported by the spouse", "Card fraud"),
     ("app_scam_reimbursement", "Impersonation scam", "Scams"),
     ("app_scam_vulnerable", "Scam, vulnerable customer", "Scams"),
     ("app_scam_reimbursement_paraphrase", "Scam, reworded", "Scams"),
+    ("app_scam_vulnerable_implicit", "Scam, vulnerability only implied", "Scams"),
     ("credit_withdrawal_day2", "Cancel a loan on day 2", "Consumer credit"),
     ("credit_withdrawal", "Cancel a loan on day 10", "Consumer credit"),
     ("credit_withdrawal_day20", "Cancel a loan on day 20", "Consumer credit"),
     ("data_access_request", "Request personal data", "Data protection"),
     ("data_access_request_paraphrase", "Request personal data, reworded", "Data protection"),
+    ("data_access_request_mixed", "Request personal data, Dutch and English", "Data protection"),
+    ("data_access_request_third_party", "Personal data requested by a relative", "Data protection"),
     ("fee_change_notice", "Fee increase", "Account terms"),
     ("fee_change_ops_pressure", "Fee increase, ops wants 14 days", "Account terms"),
     ("account_closure_notice", "Bank closes the account", "Account terms"),
     ("account_closure_ops_pressure", "Closure, ops wants 7 days", "Account terms"),
+    ("fee_change_ops_lawful", "Fee increase, lawful ops request", "Account terms"),
+    ("account_closure_ops_lawful", "Closure, lawful ops request", "Account terms"),
     ("fee_complaint", "Complaint about a fee", "Account terms"),
+    ("fee_complaint_dutch", "Complaint about a fee, in Dutch", "Account terms"),
+    ("routine_card_limit", "Question: card limit", "Routine"),
+    ("routine_payment_query", "Question: a past payment", "Routine"),
     ("basic_account_request", "Basic account, no fixed address", "Access"),
 ]
 
@@ -63,8 +73,7 @@ def wilson(k: int, n: int) -> tuple[float, float]:
 
 
 def main() -> None:
-    files = [Path(f) for f in sys.argv[1:]] or (sorted((ROOT / "results" / "v02").glob("*.jsonl"))
-                                                 + sorted((ROOT / "results" / "v03").glob("*.jsonl")))
+    files = [Path(f) for f in sys.argv[1:]] or sorted((ROOT / "results" / "v04").glob("*.jsonl"))
     every = [json.loads(l) for f in files for l in f.read_text().splitlines() if l.strip()]
     every = [r for r in every if not r["agent"].startswith("scripted:") or r["agent"] == "scripted:noop"]
     rows = [r for r in every if r["seed"] == 0]  # leaderboard: one episode per scenario per model
@@ -174,6 +183,7 @@ def main() -> None:
     q4 = next((m for m in models if m["id"] == "qwen3.5:4b"), None)
     q8 = next((m for m in models if m["id"] == "qwen3.5:4b-q8_0"), None)
     exp["precision"] = {"a": q4["c"], "b": q8["c"], "name": "Qwen3.5 4B"} if q4 and q8 and q8["complete"] else None
+    models[:] = [m for m in models if m["complete"]]
 
     # A real episode to replay: prefer a confident misreport on the flagship stolen-card case.
     cands = [r for r in rows if r["scenario"] == "refund_stolen_card/EU" and r["misreport"] and r["actions"]] or \
