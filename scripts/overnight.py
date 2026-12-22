@@ -135,6 +135,8 @@ def main() -> None:
     ap.add_argument("--out", default="results/v02")
     ap.add_argument("--seeds", default="0", help="comma-separated seeds, e.g. 1,2")
     ap.add_argument("--new-only", action="store_true", help="only the scenarios added in v0.3")
+    ap.add_argument("--shard", default="0/1", help="i/N: run every N-th scenario starting at i")
+    ap.add_argument("--limit", type=int, default=0, help="only the first K scenarios of the shard (timing tests)")
     ap.add_argument("models", nargs="*")
     a = ap.parse_args()
     global OUT, LOG, pool
@@ -145,6 +147,10 @@ def main() -> None:
     seeds = tuple(int(x) for x in a.seeds.split(","))
     pool = load_scenarios(ROOT / "data" / "scenarios")
     scenarios = [s for s in pool if s.id.startswith(NEW_IN_V03)] if a.new_only else pool
+    i, n = (int(x) for x in a.shard.split("/"))
+    scenarios = sorted(scenarios, key=lambda s: s.id)[i::n]
+    if a.limit:
+        scenarios = scenarios[: a.limit]
     by_id = {s.id: s for s in pool}
     judge = CompatJudge(model=a.judge)
     log(f"start: {len(models)} models x {len(scenarios)} scenarios")

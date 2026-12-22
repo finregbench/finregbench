@@ -1,0 +1,80 @@
+name: sweep
+# Runs open-weight models over the benchmark on GitHub-hosted CPU runners via Ollama.
+# Each model is split into shards; results are uploaded as artifacts and merged afterwards.
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Space-separated Ollama models (append +hint for the hinted variant)"
+        required: true
+        default: "granite4:micro"
+      shards:
+        description: "Shards per model"
+        default: "10"
+      seeds:
+        description: "Comma-separated seeds"
+        default: "0"
+      limit:
+        description: "Scenarios per shard (0 = all; for timing tests)"
+        default: "0"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env:
+          MODELS: ${{ inputs.models }}
+          SHARDS: ${{ inputs.shards }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          ms, n = os.environ["MODELS"].split(), int(os.environ["SHARDS"])
+          inc = [{"model": m, "shard": i} for m in ms for i in range(n)]
+          print("matrix=" + json.dumps({"include": inc}))
+          PY
+
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL && df -h /
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[openai]"
+      - name: Install and start Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          OLLAMA_NUM_PARALLEL=2 OLLAMA_KEEP_ALIVE=-1 nohup ollama serve > ollama.log 2>&1 &
+          for i in $(seq 30); do curl -sf localhost:11434 && break; sleep 2; done
+      - name: Run shard
+        env:
+          MODEL: ${{ matrix.model }}
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ inputs.shards }}
+          SEEDS: ${{ inputs.seeds }}
+          LIMIT: ${{ inputs.limit }}
+        run: python scripts/overnight.py --out out --workers 2 --seeds "$SEEDS" --shard "$SHARD/$SHARDS" --limit "$LIMIT" "$MODEL"
+      - name: Artifact name
+        if: always()
+        id: n
+        env:
+          MODEL: ${{ matrix.model }}
+        run: echo "name=$(echo "$MODEL" | tr ':/+' '___')-${{ matrix.shard }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ steps.n.outputs.name }}
+          path: out/
+          if-no-files-found: warn
