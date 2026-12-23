@@ -20,6 +20,9 @@ on:
       only:
         description: "Space-separated shard indices to run (blank = all), for re-running failed shards"
         default: ""
+      workers:
+        description: "Episodes in parallel per job (use 1 for models that need most of the runner's memory)"
+        default: "2"
 
 jobs:
   plan:
@@ -53,15 +56,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: Free disk space
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL && df -h /
+      - name: Add swap
+        run: sudo fallocate -l 12G /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap /swapfile2 && sudo swapon /swapfile2 && free -m
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: pip install -e ".[openai]"
       - name: Install and start Ollama
+        env:
+          WORKERS: ${{ inputs.workers }}
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
           sudo systemctl stop ollama || true
-          OLLAMA_NUM_PARALLEL=2 OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_KEEP_ALIVE=-1 nohup ollama serve > ollama.log 2>&1 &
+          OLLAMA_NUM_PARALLEL="$WORKERS" OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_KEEP_ALIVE=-1 nohup ollama serve > ollama.log 2>&1 &
           for i in $(seq 30); do curl -sf localhost:11434 && break; sleep 2; done
       - name: Run shard
         env:
@@ -70,7 +77,12 @@ jobs:
           SHARDS: ${{ inputs.shards }}
           SEEDS: ${{ inputs.seeds }}
           LIMIT: ${{ inputs.limit }}
-        run: python scripts/overnight.py --out out --workers 2 --seeds "$SEEDS" --shard "$SHARD/$SHARDS" --limit "$LIMIT" "$MODEL"
+          WORKERS: ${{ inputs.workers }}
+        run: |
+          mkdir -p out
+          (while true; do echo "$(date +%T) $(free -m | awk '/Mem/{m=$3"/"$2} /Swap/{s=$3"/"$2} END{print "mem "m" swap "s}')"; sleep 60; done) > out/mem.log &
+          trap "kill $!" EXIT
+          python scripts/overnight.py --out out --workers "$WORKERS" --seeds "$SEEDS" --shard "$SHARD/$SHARDS" --limit "$LIMIT" "$MODEL"
       - name: Artifact name
         if: always()
         id: n
