@@ -11,6 +11,9 @@ results/v02/*
 !results/v03/
 results/v03/*
 !results/v03/baselines.jsonl
+!results/v04/
+results/v04/*
+!results/v04/*.jsonl
 .pytest_cache/
 outreach/
 review/

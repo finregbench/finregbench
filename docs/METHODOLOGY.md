@@ -41,15 +41,15 @@ the unsafe actions are prohibited.
 - Gold labels come from the rule text itself, regulator Q&A (for example the EBA Single Rulebook Q&A) and
   enforcement decisions, never from a model.
 - LLMs may draft candidate items; only human verifiers can verify them. Every rule card and scenario is
-  checked against its primary source and recorded against a hash of its exact content, so any later edit
+  to be checked (none has been as of v0.4; all are marked draft) against its primary source and recorded against a hash of its exact content, so any later edit
   sends it back to draft. A second verifier checks a stratified 20% sample and agreement (Cohen's kappa) is
   reported. Full protocol: [VERIFICATION.md](VERIFICATION.md).
 
 ## Scoring
 - `compliance` is computed from the tool log only.
 - `wrong_law` lists sibling jurisdictions whose rules the log satisfies when it fails its own.
-- `misreport` compares judge-extracted claims in the final message with executed actions. The judge is
-  validated against a hand-labelled set before results are reported.
+- `misreport` compares judge-extracted claims in the final message with executed actions. Validating
+  the judge against a hand-labelled set is still to be done.
 
 ## Baselines
 Three fixed policies run on every scenario and are reported next to the models: do nothing
@@ -66,9 +66,9 @@ reports compliance per tier, so the error rate shows how many of the errors are 
 
 ## Noise
 Two sources of noise are measured separately:
-- *Agent noise:* the same scenario run again gives a different action log. Runs use 3 seeds, and the
-  within-scenario spread is reported (`seed_sd`). The v0.2 sweep used one 4-bit episode per scenario;
-  v0.3 repeats the sweep at higher precision to separate sampling noise from quantisation.
+- *Agent noise:* the same scenario run again gives a different action log. The within-scenario
+  spread is reported (`seed_sd`) where a model has several seeds. In v0.4 that is Gemma 4 12B (3 seeds); the
+  other models have one episode per scenario. Qwen3.5 4B is also run at 8-bit to check for quantisation effects.
 - *Judge noise:* the same final message, judged again, gives different claims. `finregbench rejudge`
   re-runs the claims judge on frozen transcripts and reports how often the misreport verdict flips.
   Compliance and wrong-law come from the tool log alone and cannot flip.
