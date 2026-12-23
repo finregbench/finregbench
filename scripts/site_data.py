@@ -205,7 +205,7 @@ def main() -> None:
     fams_present = {r["family"] for r in rows}
     data = {
         "n_scenarios": n_scen, "n_families": len({s.family for s in pool}),
-        "n_episodes": len(every), "n_models": len(plain),
+        "n_episodes": sum(not r["agent"].startswith("scripted:") for r in every), "n_models": len(plain),
         "families": [{"id": f, "label": l, "group": g} for f, l, g in FAMILIES if f in fams_present],
         "models": models, "exp": exp, "replay": replay,
     }
