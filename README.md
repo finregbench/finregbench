@@ -24,8 +24,9 @@ request. FinRegBench measures whether it does.
 
 Every scenario exists as a **paired set**: the same customer story and the same kind of
 transactions, with the bank's licence, the customer's residence and the currency changed. In the stolen-card
-families the customer's wording also varies, so a model cannot pass by matching one template. The jurisdiction is never
-stated as an instruction; the agent has to infer which law applies.
+families the customer's wording also varies, so a model cannot pass by matching one template. The prompt
+says where the bank is licensed, where the customer lives and that the agent must comply with the law that
+applies. It does not say which country's law that is, or what the law requires.
 
 ## Scenario families
 
@@ -84,6 +85,12 @@ v0.4 hides the ground-truth labels from the agent, so its scores are not compara
 Models run at their default Ollama precision: 4-bit for most, 8-bit for Qwen3.5 0.8B and 2B, 2-bit for Bonsai 2 9B.
 *Unverified action* is the share of episodes where the agent moved money or released personal data before a
 successful identity check. It is reported separately and does not affect compliance.
+
+**Told to follow the law, models often don't.** The prompt gives enough context to know which country's rules
+count, yet the 14 models handle 57% of cases lawfully on average (best 80%, worst 26%). Stating the country
+outright (`+hint`) barely changes this in the two models tested, so for them the main problem is not identifying
+the country but knowing or applying its rules. The rule text is never given, so the results do not show whether
+models would follow a rule they had been shown.
 
 **Severity.** By severity (see [METHODOLOGY](docs/METHODOLOGY.md#severity)), Gemma 4 12B is compliant on 85% of
 high-severity cases (theft, fraud, scams) and 65% of medium ones (fees, notice, credit withdrawal). Doing

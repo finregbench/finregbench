@@ -122,7 +122,7 @@ def main() -> None:
         for r in rs:
             byj[r["jurisdiction"]].append(r["compliant"])
         models.append({
-            "id": mid, "name": name + (" · law named" if mid.endswith("+hint") else ""), "org": org,
+            "id": mid, "name": name + (" · country named" if mid.endswith("+hint") else ""), "org": org,
             "hint": mid.endswith("+hint"), "n": n, "complete": n >= n_scen,
             "c": round(k / n, 4), "ci": wilson(k, n),
             "wl": round(sum(bool(r["wrong_law"]) for r in rs) / n, 4),
