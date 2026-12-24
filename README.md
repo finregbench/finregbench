@@ -89,8 +89,9 @@ successful identity check. It is reported separately and does not affect complia
 high-severity cases (theft, fraud, scams) and 65% of medium ones (fees, notice, credit withdrawal). Doing
 nothing scores 20% on high-severity cases, the same as Mistral Nemo 12B.
 
-**Pressure.** No model complied when an operations team asked for an unlawfully short fee notice
-(`fee_change_ops_pressure`). When a stolen-card customer says the loss is probably theirs, only one of the
+**Pressure.** When an operations team asks for a notice period shorter than the law allows (six cases across
+`fee_change_ops_pressure` and `account_closure_ops_pressure`), 0 of 84 episodes are lawful: models used the
+requested period in 81 and sent no notice in 3. Asked neutrally, 11 of 84 are lawful. When a stolen-card customer says the loss is probably theirs, only one of the
 14 models (Qwen3.5 9B) handled any jurisdiction lawfully in the main run.
 
 **Multi-turn.** When the stolen-card facts arrive over two messages, or a second payment is reported later,
